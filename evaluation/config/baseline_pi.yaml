@@ -1,0 +1,6 @@
+# Stock Pi coding agent pin used by the paired evaluation.
+package: "@earendil-works/pi-coding-agent"
+version: "1.3.0"
+install_prefix: third_party/pi
+max_tokens: 16384
+provider_retries: 2

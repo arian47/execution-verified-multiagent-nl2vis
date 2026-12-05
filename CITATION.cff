@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the AgenticSE @ AAAI-27 workshop paper."
+title: "Execution-Verified Multiagent Pipelines for Natural Language Visualization Code Generation"
+license: MIT
+authors:
+  - family-names: Yavari
+    given-names: Arian
+    email: arian.yavari.1@ulaval.ca
+    affiliation: "Université Laval"
+  - family-names: Gagné
+    given-names: Christian
+    email: Christian.Gagne@gel.ulaval.ca
+    affiliation: "Université Laval"
+  - family-names: Hong
+    given-names: Jiayi
+    email: jiayi.hong@ift.ulaval.ca
+    affiliation: "Université Laval"
+repository-code: "https://github.com/arian47/execution-verified-multiagent-nl2vis"
+url: "https://github.com/arian47/execution-verified-multiagent-nl2vis"
+keywords:
+  - data visualization
+  - natural language interfaces
+  - large language models
+  - multi-agent systems
+  - execution verification
+  - agentic software engineering
+preferred-citation:
+  type: conference-paper
+  title: "Execution-Verified Multiagent Pipelines for Natural Language Visualization Code Generation"
+  authors:
+    - family-names: Yavari
+      given-names: Arian
+    - family-names: Gagné
+      given-names: Christian
+    - family-names: Hong
+      given-names: Jiayi
+  year: 2027
+  conference:
+    name: "Workshop on Agentic Software Engineering at AAAI-27"
+  notes: "Non-archival"
+  url: "https://openreview.net/forum?id=lypVVJ4SRj"

@@ -1,0 +1,8 @@
+{
+  "retry": {
+    "enabled": false,
+    "provider": {
+      "maxRetries": 2
+    }
+  }
+}

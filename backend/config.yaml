@@ -1,0 +1,189 @@
+# ──────────────────────────────────────────────────────────────────────
+# Backend configuration (LLM routing + pipeline)
+# ──────────────────────────────────────────────────────────────────────
+#
+# LLM SETTINGS — single source of truth for provider + model:
+#   • Provider and model: THIS FILE (llm_routing below)
+#   • API keys + base URLs: backend/.env only (never commit .env)
+#
+# HOW IT WORKS:
+#   1. Set default_provider + default_model → ALL agents use these.
+#   2. Optional per-agent overrides under llm_routing.agents (including ai_coding).
+#   3. Unlisted agents inherit the defaults.
+#
+# ── LLM routing (single config file) ─────────────────────────────────────────
+# Provider + model: config.yaml → llm_routing.default_provider / default_model
+# Per-agent overrides: llm_routing.agents.<agent_name>
+# Secrets only: backend/.env (API keys, base URLs)
+#
+# To switch everything to OpenCode:
+#   default_provider: "opencode"
+#   default_model: "deepseek-v4-flash-free"
+#
+# Example models:
+#   gemini   → "gemini-2.5-flash", "gemini-2.5-pro"
+#   minimax  → "MiniMax-M2.5", "MiniMax-M2.7"
+#   ollama   → "llama3", "mistral" (must be pulled locally)
+#   llamacpp → "gemma-4-E2B-it-Q8_0" (label for loaded GGUF)
+#   opencode   → "minimax-m2.5", "deepseek-v4-flash-free", "glm-5.1" (Zen chat/completions)
+#   openrouter → "google/gemma-4-31b-it:free", "openai/gpt-4o", etc. (https://openrouter.ai/models)
+#   anthropic  → "claude-sonnet-5", "claude-sonnet-4-5", "claude-opus-4-8", "claude-3-5-sonnet-latest" (needs ANTHROPIC_API_KEY)
+#   nvidia     → "minimaxai/minimax-m3", "nvidia/nemotron-3-ultra-550b-a55b" (https://build.nvidia.com/models)
+#   mistral    → "codestral-latest", "mistral-small-latest", "mistral-medium-latest" (https://docs.mistral.ai/models/overview)
+#
+# To switch everything to OpenRouter:
+#   default_provider: "openrouter"
+#   default_model: "google/gemma-4-31b-it:free"
+#
+# To switch everything to Claude (Anthropic):
+#   default_provider: "anthropic"
+#   default_model: "claude-sonnet-4-5"
+#
+# To switch everything to NVIDIA NIM:
+#   default_provider: "nvidia"
+#   default_model: "minimaxai/minimax-m3"
+#
+# To switch everything to Mistral:
+#   default_provider: "mistral"
+#   default_model: "codestral-latest"
+#
+# ──────────────────────────────────────────────────────────────────────
+
+llm_routing:
+  #default_provider: "nvidia"
+  #default_model: "nvidia/nemotron-3-ultra-550b-a55b"
+  #default_model: "minimaxai/minimax-m3"
+  # default_provider: "mistral"
+  # default_model: "codestral-latest"
+  #default_provider: "openrouter"
+  #default_model: "google/gemma-4-31b-it:free"
+  default_provider: "anthropic"
+  default_model: "claude-sonnet-5"
+  #default_provider: "minimax"
+  #default_model: "MiniMax-M3"
+  #default_provider: "opencode"
+  #default_model: "deepseek-v4-flash-free"
+  # OpenCode / OpenRouter: native JSON schema off by default (see provider_schema.py);
+  # chat/stylist stream tokens live and parse JSON from the response when streaming is enabled.
+
+
+  # ── Per-agent overrides (OPTIONAL) ─────────────────────────────────
+  # Uncomment ONLY the agents you want to differ from the defaults above.
+  # Every agent not listed here automatically uses default_provider/default_model.
+  #
+  # agents:
+  #   router:                  # Classifies intent. High speed required.
+  #     provider: "gemini"
+  #     model: "gemini-2.5-flash"
+  #
+  #   chat:                    # Handles general Q&A and simple tasks.
+  #     provider: "minimax"
+  #     model: "MiniMax-M2.5"
+  #
+  #   retriever:               # Extracts search criteria from datasets.
+  #     provider: "minimax"
+  #     model: "MiniMax-M2.5"
+  #
+  #   summarizer:              # Synthesizes core goals.
+  #     provider: "minimax"
+  #     model: "MiniMax-M2.5"
+  #
+  #   synthesizer:             # Context/code compression + worker merge.
+  #     provider: "anthropic"
+  #     model: "claude-sonnet-5"
+  #
+  #   planner:                 # Architects the solution logic. High reasoning.
+  #     provider: "gemini"
+  #     model: "gemini-2.5-pro"
+  #
+  #   stylist:                 # Generates CSS/UI aesthetics.
+  #     provider: "minimax"
+  #     model: "MiniMax-M2.5"
+  #
+  #   coder:                   # Main code generation. Highest competence.
+  #     provider: "llamacpp"
+  #     model: "gemma-4-E2B-it-Q8_0"
+  #
+  #   syntax_checker:          # Rapid static validation.
+  #     provider: "minimax"
+  #     model: "MiniMax-M2.5"
+  #
+  #   critic:                  # Evaluates logic matching. Deep reasoning.
+  #     provider: "minimax"
+  #     model: "MiniMax-M2.5"
+  #
+  #   data_summarizer:         # Pure Pandas metadata extraction (no LLM call).
+  #     provider: "minimax"
+  #     model: "MiniMax-M2.5"
+  #
+  #   goal_generator:          # Generates visualization goals from metadata.
+  #     provider: "minimax"
+  #     model: "MiniMax-M2.5"
+  #
+  #   custom_data_probing:     # Optional codegen-authored metadata probe (use_custom_probing_agent).
+  #     provider: "minimax"
+  #     model: "MiniMax-M2.5"
+  #
+  #   ai_coding:                 # Monaco editor completion / fix / review (optional override).
+  #     provider: "opencode"
+  #     model: "deepseek-v4-flash-free"
+  #
+  # Orchestrator-Worker codegen (WorkerCoder / ProbingWorker). Canonical agent id:
+  #   worker_coder:
+  #     provider: "minimax"
+  #     model: "MiniMax-M2.5"
+pipeline:
+  use_orchestrator_worker: true
+  use_custom_probing_agent: false  # when true, dataset_explore uses custom probing; dataset_with_goal always uses custom probing
+  # Orchestrator-Worker codegen (WorkerCoder / ProbingWorker).
+  codegen:
+    profile: auto
+    fast_max_loops: 2
+    merged_evaluators: false
+    combined_evaluator_fallback_to_split: true
+    fast_exit_after_syntax_ok: false
+    dependency_search_enabled: false
+    dependency_search_max_queries: 3
+    dependency_search_snippet_chars: 400
+    dependency_hints_for_logic: false
+    metadata_probe_max_codegen_loops: 3
+    structured_json_response: true
+    execution_verify: true
+    deliver_until_executable: true
+    reliability_max_rounds: 4
+    reliability_max_total_attempts: 24
+    reliability_wall_clock_sec: 180
+    deliver_partial: false
+    deliver_partial_debug: true
+    execution_min_loops: 4
+    context_max_chars: 12000
+    max_output_tokens: 16384
+    plan_then_body: true
+    fastpath_viz_codegen: false
+    fastpath_max_request_chars: 400
+    visualization_delivery: full_file
+    diagnostics: false
+    extraction_repeat_threshold: 2
+    fence_downgrade_window: 2
+    circuit_breaker_logic_model: ""
+    enable_tool_submit_json: false
+    staged_body_generation: false
+    plan_then_body_min_total_chars: 0
+    early_exit_fast_on_static_ok: true
+    patch_max_items: 8
+  chat_structured_json_response: true
+  step_instruction_overrides:
+    metadata_codegen:
+      goal_append: ""
+      plan_append: ""
+
+# Search engine (Crawl4AI crawl jobs + chunk FTS). Precedence:
+#   1) env SEARCH_DATABASE_URL (full URL)
+#   2) env SEARCH_STORE=sqlite + SEARCH_SQLITE_PATH (relative to backend/ unless absolute)
+#   3) search.database_url below, or search.store + search.sqlite_path
+# Env always wins over YAML. Default local dev uses SQLite for crawl/search jobs.
+search:
+  database_url: ""
+  store: sqlite
+  sqlite_path: "data/system/search.db"
+

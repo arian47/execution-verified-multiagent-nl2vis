@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "evaluation run record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experiment",
+    "system",
+    "provider",
+    "model",
+    "model_version",
+    "plan",
+    "billed_cost",
+    "item_id",
+    "goal_index",
+    "git_head",
+    "backend_diff_empty",
+    "shippable",
+    "vis_eval",
+    "failure_cause",
+    "reliability_round",
+    "attempts",
+    "regenerations",
+    "first_pass",
+    "scaffold",
+    "library",
+    "wall_seconds",
+    "rate_limit_wait_seconds",
+    "tokens",
+    "list_price_cost",
+    "image_block",
+    "flagged_shell",
+    "thinking_wire",
+    "stop_reason"
+  ],
+  "properties": {
+    "experiment": {"type": "string", "minLength": 1},
+    "system": {"type": "string", "minLength": 1},
+    "provider": {"type": "string", "minLength": 1},
+    "model": {"type": "string", "minLength": 1},
+    "model_version": {"type": "string", "minLength": 1},
+    "plan": {"type": "string", "minLength": 1},
+    "billed_cost": {"type": "number"},
+    "item_id": {"type": "string", "minLength": 1},
+    "goal_index": {"type": ["integer", "null"]},
+    "git_head": {"type": "string", "minLength": 1},
+    "backend_diff_empty": {"type": "boolean"},
+    "shippable": {"type": ["boolean", "null"]},
+    "vis_eval": {
+      "type": ["object", "null"],
+      "required": ["validity", "legality", "layout"],
+      "properties": {
+        "validity": {"type": ["boolean", "null"]},
+        "legality": {"type": ["boolean", "null"]},
+        "layout": {"type": ["boolean", "null"]}
+      }
+    },
+    "failure_cause": {"type": ["string", "null"]},
+    "reliability_round": {"type": ["integer", "null"]},
+    "attempts": {"type": ["integer", "null"]},
+    "regenerations": {"type": ["integer", "null"]},
+    "first_pass": {"type": ["boolean", "null"]},
+    "scaffold": {"type": ["boolean", "null"]},
+    "library": {"type": ["string", "null"]},
+    "wall_seconds": {"type": "number"},
+    "rate_limit_wait_seconds": {"type": "number"},
+    "tokens": {
+      "type": "object",
+      "required": ["chart", "run_summary"],
+      "properties": {
+        "chart": {"$ref": "#/$defs/usage"},
+        "run_summary": {"$ref": "#/$defs/usage"}
+      }
+    },
+    "list_price_cost": {"type": "number"},
+    "image_block": {"type": "boolean"},
+    "flagged_shell": {"type": "boolean"},
+    "thinking_wire": {"type": ["string", "null"]},
+    "stop_reason": {"type": ["string", "null"]},
+    "capture_redo": {"type": ["string", "null"]}
+  },
+  "$defs": {
+    "usage": {
+      "type": "object",
+      "required": ["input", "output", "cache_read", "cache_write"],
+      "properties": {
+        "input": {"type": "integer"},
+        "output": {"type": "integer"},
+        "cache_read": {"type": "integer"},
+        "cache_write": {"type": "integer"}
+      }
+    }
+  }
+}

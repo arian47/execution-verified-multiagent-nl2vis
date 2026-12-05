@@ -1,0 +1,44 @@
+{
+  "experiment": "corpus54",
+  "system": "pi",
+  "provider": "mistral",
+  "model": "codestral-latest",
+  "model_version": "codestral-2508",
+  "plan": "free",
+  "billed_cost": 0.0,
+  "item_id": "flights-5k.json",
+  "goal_index": null,
+  "git_head": "2147c4715f36f9085f6aec3c2dd3ccfc666a3f93",
+  "backend_diff_empty": true,
+  "shippable": true,
+  "vis_eval": null,
+  "failure_cause": null,
+  "reliability_round": null,
+  "attempts": 1,
+  "regenerations": 0,
+  "first_pass": true,
+  "scaffold": false,
+  "library": "matplotlib",
+  "wall_seconds": 5.627280458309688,
+  "rate_limit_wait_seconds": 0.033,
+  "tokens": {
+    "chart": {
+      "input": 24984,
+      "output": 264,
+      "cache_read": 54656,
+      "cache_write": 0
+    },
+    "run_summary": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    }
+  },
+  "list_price_cost": 0.009372479999999999,
+  "image_block": false,
+  "flagged_shell": false,
+  "thinking_wire": null,
+  "stop_reason": "finished",
+  "capture_redo": null
+}

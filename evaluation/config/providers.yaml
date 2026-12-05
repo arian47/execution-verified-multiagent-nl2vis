@@ -1,0 +1,17 @@
+mistral:
+  checked: 2026-10-18
+  plan: Free (pay-as-you-go not enabled)
+  monthly_included_api_usage_usd: 10.00   # at list prices; resets on the 1st of each month
+  used_this_month_usd: 0.01
+  default_provider: mistral
+  default_model: codestral-latest
+  model_alias: codestral-latest
+  model_version: codestral-2508           # from the console cost breakdown
+  limits:
+    codestral-2508:
+      tokens_per_minute: 625000
+      requests_per_second: 2.08
+  pacing_requests_per_second: 1.5
+  billed_cost: 0                          # free plan; list-price cost still recorded
+  training_data_setting: not shown in console
+  on_allowance_exhausted: batch stops; resume after the monthly reset or after enabling pay-as-you-go

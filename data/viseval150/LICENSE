@@ -1,0 +1,13 @@
+Creative Commons Attribution 4.0 International
+
+The VisEval item list in this directory (visEval.json) is licensed under CC BY 4.0.
+
+You are free to share and adapt the material for any purpose, even commercially,
+under the terms of the Creative Commons Attribution 4.0 International License.
+See https://creativecommons.org/licenses/by/4.0/ for the full legal code.
+
+Attribution: Arian Yavari, Christian Gagné, Jiayi Hong (2026–2027),
+Execution-Verified Multiagent Pipelines for Natural Language Visualization Code Generation,
+AgenticSE @ AAAI-27 (non-archival).
+
+The VisEval code and dataset themselves are not shipped here; see data/README.md.

@@ -1,0 +1,5 @@
+# Analysis and runners that do not need the full VisEval stack.
+# VisEval scoring uses requirements-viseval.txt in third_party/viseval/.venv.
+PyYAML==6.0.2
+python-dotenv==1.1.1
+jsonschema==4.25.1

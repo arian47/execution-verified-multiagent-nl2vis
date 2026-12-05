@@ -1,0 +1,54 @@
+# USD per million tokens. Checked 2026-10-18.
+# A field is null when the cited page does not list that rate.
+# Do not fill a null from another model, a reseller, or a memory of an old page.
+
+claude-sonnet-5:
+  provider: anthropic
+  model: claude-sonnet-5
+  input: 2
+  output: 10
+  cache_read: 0.20
+  # The page lists two write durations, not one cache-write rate.
+  cache_write: null
+  cache_write_5m: 2.50
+  cache_write_1h: 4
+  url: https://platform.claude.com/docs/en/about-claude/pricing
+  checked: 2026-10-18
+  note: >
+    Standard Claude API prices from the model table row "Claude Sonnet 5".
+    cache_read is the "Cache hits and refreshes" column. Footnote 3 on that
+    page says the $2 / $10 rates are the standard price. The same row is
+    restated at https://platform.claude.com/docs/en/models/sonnet-5/overview
+    as Input $2, Output $10, 5m cache write $2.50, 1h cache write $4,
+    Cache read $0.20.
+
+codestral-latest:
+  provider: mistral
+  model: codestral-latest
+  input: 0.30
+  output: 0.90
+  cache_read: 0.03
+  cache_write: null
+  url: https://docs.mistral.ai/inference/pricing
+  checked: 2026-10-18
+  note: >
+    The HTML pricing table row "Codestral" lists Input $0.3, Cached input
+    $0.03, Output $0.9 per million tokens. The markdown export of the same
+    page names that row codestral-2508 and lists input $0.3 and output $0.9;
+    it does not repeat the cached-input cell. https://docs.mistral.ai/vibe/code/cli/configuration
+    lists Codestral as codestral-latest and says a date suffix such as
+    codestral-2508 pins that alias. No cache-write price is listed.
+
+# Main results have no judge. Prices stay empty until the probe passes.
+readability_judge:
+  provider: null
+  model: null
+  input: null
+  output: null
+  cache_read: null
+  cache_write: null
+  url: null
+  checked: 2026-10-18
+  note: >
+    Main results run without a judge. No judge price
+    is recorded until the gemini-3.5-flash-lite probe parses.

@@ -1,0 +1,48 @@
+{
+  "experiment": "viseval150",
+  "system": "pi",
+  "provider": "mistral",
+  "model": "codestral-latest",
+  "model_version": "codestral-2508",
+  "plan": "free",
+  "billed_cost": 0.0,
+  "item_id": "342",
+  "goal_index": null,
+  "git_head": "2147c4715f36f9085f6aec3c2dd3ccfc666a3f93",
+  "backend_diff_empty": true,
+  "shippable": true,
+  "vis_eval": {
+    "validity": true,
+    "legality": true,
+    "layout": true
+  },
+  "failure_cause": null,
+  "reliability_round": null,
+  "attempts": 4,
+  "regenerations": 3,
+  "first_pass": false,
+  "scaffold": false,
+  "library": "matplotlib",
+  "wall_seconds": 10.96,
+  "rate_limit_wait_seconds": 0.0,
+  "tokens": {
+    "chart": {
+      "input": 3456,
+      "output": 622,
+      "cache_read": 29568,
+      "cache_write": 0
+    },
+    "run_summary": {
+      "input": 0,
+      "output": 0,
+      "cache_read": 0,
+      "cache_write": 0
+    }
+  },
+  "list_price_cost": 0.00248364,
+  "image_block": false,
+  "flagged_shell": false,
+  "thinking_wire": null,
+  "stop_reason": "finished",
+  "capture_redo": null
+}

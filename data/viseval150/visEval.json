@@ -1,0 +1,10287 @@
+{
+ "1296": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date_of_completion , COUNT(date_of_completion) FROM Student_Course_Enrolment",
+    "binning": "BIN date_of_completion BY MONTH"
+   },
+   "VQL": "Visualize BAR SELECT date_of_completion , COUNT(date_of_completion) FROM Student_Course_Enrolment BIN date_of_completion BY MONTH"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "e_learning",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_of_completion",
+   "y_name": "COUNT(date_of_completion)",
+   "x_data": [
+    [
+     "Feb",
+     "Mar"
+    ]
+   ],
+   "y_data": [
+    [
+     4,
+     16
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN date_of_completion BY MONTH",
+   "sort": null
+  },
+  "nl_queries": [
+   "List the number of completion students in each month and bin date of completion by month interval with a bar chart."
+  ],
+  "irrelevant_tables": [
+   "Students",
+   "Student_Tests_Taken"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "86": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT booking_start_date , COUNT(booking_start_date) FROM Apartment_Bookings",
+    "binning": "BIN booking_start_date BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT booking_start_date , COUNT(booking_start_date) FROM Apartment_Bookings BIN booking_start_date BY WEEKDAY"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "apartment_rentals",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "booking_start_date",
+   "y_name": "COUNT(booking_start_date)",
+   "x_data": [
+    [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thur",
+     "Fri",
+     "Sat",
+     "Sun"
+    ]
+   ],
+   "y_data": [
+    [
+     4,
+     2,
+     1,
+     1,
+     2,
+     4,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN booking_start_date BY WEEKDAY",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the number of apartment bookings in each weekday and bin booking start date by weekday with a bar chart."
+  ],
+  "irrelevant_tables": [
+   "Apartment_Buildings",
+   "View_Unit_Status"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2181": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Name , sum(revenue) FROM manufacturers GROUP BY name",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Name , sum(revenue) FROM manufacturers GROUP BY name"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "manufactory_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Name",
+   "y_name": "sum(revenue)",
+   "x_data": [
+    [
+     "Creative Labs",
+     "Fujitsu",
+     "Hewlett-Packard",
+     "Iomega",
+     "Sony",
+     "Winchester"
+    ]
+   ],
+   "y_data": [
+    [
+     100,
+     130,
+     50,
+     200,
+     120,
+     30
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Find the total revenue for each manufacturer. Plot them as bar chart."
+  ],
+  "irrelevant_tables": [
+   "Products"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "1099@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Name , Budget_in_Billions FROM department ORDER BY Name ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Name , Budget_in_Billions FROM department ORDER BY Name ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "department_management",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Name",
+   "y_name": "Budget_in_Billions",
+   "x_data": [
+    [
+     "Agriculture",
+     "Commerce",
+     "Defense",
+     "Education",
+     "Energy",
+     "Health and Human Services",
+     "Homeland Security",
+     "Housing and Urban Development",
+     "Interior",
+     "Justice",
+     "Labor",
+     "State",
+     "Transportation",
+     "Treasury",
+     "Veterans Affairs"
+    ]
+   ],
+   "y_data": [
+    [
+     77.6,
+     6.2,
+     439.3,
+     62.8,
+     21.5,
+     543.2,
+     44.6,
+     46.2,
+     10.7,
+     23.4,
+     59.7,
+     9.96,
+     58,
+     11.1,
+     73.2
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Give me a bar chart for budget_in_billions of each name, show in ascending by the Name."
+  ],
+  "irrelevant_tables": [
+   "head",
+   "management"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "3067": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT name , followers FROM user_profiles ORDER BY followers DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT name , followers FROM user_profiles ORDER BY followers DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "twitter_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "name",
+   "y_name": "followers",
+   "x_data": [
+    [
+     "Tyler Swift",
+     "Natalie Portman",
+     "Black Widow\n",
+     "Celine Dion",
+     "Iron Man",
+     "Mary",
+     "Susan"
+    ]
+   ],
+   "y_data": [
+    [
+     99999998,
+     94375428,
+     35425845,
+     23927492,
+     6662425,
+     890,
+     100
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "List the name and number of followers for each user, and sort the results by the number of followers in descending order with a bar chart."
+  ],
+  "irrelevant_tables": [
+   "follows",
+   "tweets"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "688": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT name , Assets_billion FROM Companies ORDER BY name ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT name , Assets_billion FROM Companies ORDER BY name ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "company_office",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "name",
+   "y_name": "Assets_billion",
+   "x_data": [
+    [
+     "AT&T Inc.",
+     "BNP Paribas",
+     "Berkshire Hathaway",
+     "Chevron",
+     "China Construction Bank",
+     "Citigroup",
+     "ExxonMobil",
+     "Gazprom",
+     "General Electric",
+     "HSBC",
+     "Industrial and Commercial Bank of China",
+     "JPMorgan Chase",
+     "PetroChina",
+     "Petrobras",
+     "Royal Dutch Shell",
+     "Santander Group",
+     "Total",
+     "Walmart",
+     "Wells Fargo"
+    ]
+   ],
+   "y_data": [
+    [
+     268.5,
+     2680.7,
+     372.2,
+     184.8,
+     1408,
+     1913.9,
+     302.5,
+     275.9,
+     751.2,
+     2467.9,
+     1723.5,
+     2117.6,
+     251.3,
+     313.2,
+     317.2,
+     1570.6,
+     192.8,
+     180.7,
+     1258.1
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Draw a bar chart for what are the name and assets of each company, sorted in ascending order of company name?"
+  ],
+  "irrelevant_tables": [
+   "buildings",
+   "Office_locations"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "2473": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT gender , avg(age) FROM Person GROUP BY gender",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT gender , avg(age) FROM Person GROUP BY gender"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "network_2",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "gender",
+   "y_name": "avg(age)",
+   "x_data": [
+    [
+     "female",
+     "male"
+    ]
+   ],
+   "y_data": [
+    [
+     25.5,
+     40
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Return a bar chart on what is the average age for each gender?"
+  ],
+  "irrelevant_tables": [
+   "PersonFriend"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2605": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT catalog_level_name , catalog_level_number FROM Catalog_Structure WHERE catalog_level_number BETWEEN 5 AND 10",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT catalog_level_name , catalog_level_number FROM Catalog_Structure WHERE catalog_level_number BETWEEN 5 AND 10"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "product_catalog",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "catalog_level_name",
+   "y_name": "catalog_level_number",
+   "x_data": [
+    [
+     "Sub-Category",
+     "Product"
+    ]
+   ],
+   "y_data": [
+    [
+     8,
+     9
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Visualize a bar chart for what are the name and level of catalog structure with level number between 5 and 10"
+  ],
+  "irrelevant_tables": [
+   "Catalogs",
+   "Attribute_Definitions"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2569": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Carrier , COUNT(Carrier) FROM phone GROUP BY Carrier",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Carrier , COUNT(Carrier) FROM phone GROUP BY Carrier"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "phone_market",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Carrier",
+   "y_name": "COUNT(Carrier)",
+   "x_data": [
+    [
+     "Sprint",
+     "TMobile"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     3
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Carrier",
+   "sort": null
+  },
+  "nl_queries": [
+   "What is the number of carriers of phones? Give me a bar chart."
+  ],
+  "irrelevant_tables": [
+   "market",
+   "phone_market"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2724": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Denomination , COUNT(*) FROM school GROUP BY Denomination",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Denomination , COUNT(*) FROM school GROUP BY Denomination"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "school_player",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Denomination",
+   "y_name": "COUNT(*)",
+   "x_data": [
+    [
+     "Anglican",
+     "Catholic",
+     "Uniting Church"
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     2,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "For each denomination, return the denomination and the count of schools with that denomination. Visualize by bar chart."
+  ],
+  "irrelevant_tables": [
+   "school_details",
+   "player"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2638": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Street_address , Floors FROM building ORDER BY floors",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Street_address , Floors FROM building ORDER BY floors"
+  },
+  "chart": "Bar",
+  "hardness": "Easy",
+  "db_id": "protein_institute",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Street_address",
+   "y_name": "Floors",
+   "x_data": [
+    [
+     "315 John F. Kennedy Boulevard",
+     "701 North Franklin Street",
+     "905 Franklin Street",
+     "655 North Franklin Street",
+     "400 North Tampa Street",
+     "201 North Franklin Street",
+     "101 East Kennedy Boulevard",
+     "100 North Tampa Street"
+    ]
+   ],
+   "y_data": [
+    [
+     10,
+     12,
+     17,
+     22,
+     36,
+     39,
+     42,
+     42
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Please compare the number of floors for all street address using a bar chart, and order by the number of floors in ascending."
+  ],
+  "irrelevant_tables": [
+   "protein",
+   "Institution"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "1419@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT country , COUNT(country) FROM airlines WHERE name LIKE 'Orbit%' GROUP BY country ORDER BY COUNT(country) ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT country , COUNT(country) FROM airlines WHERE name LIKE 'Orbit%' GROUP BY country ORDER BY COUNT(country) ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Extra Hard",
+  "db_id": "flight_4",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "country",
+   "y_name": "COUNT(country)",
+   "x_data": [
+    [
+     "Azerbaijan",
+     "Turkey",
+     "United States"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     4
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY country",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "What are the countries of all airlines whose names start with Orbit, and count them by a bar chart, order total number from low to high order."
+  ],
+  "irrelevant_tables": [
+   "airports",
+   "routes"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "2165@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Name , COUNT(Name) FROM technician WHERE Team != \"NYY\" GROUP BY Name ORDER BY COUNT(Name) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Name , COUNT(Name) FROM technician WHERE Team != \"NYY\" GROUP BY Name ORDER BY COUNT(Name) DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Hard",
+  "db_id": "machine_repair",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Name",
+   "y_name": "COUNT(Name)",
+   "x_data": [
+    [
+     "Eddie Collins",
+     "Tony Sewell",
+     "Mickey Cochrane",
+     "Mark Sewell",
+     "Lou Boudreau",
+     "Joe Cochrane",
+     "Charlie Hollocher"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Name",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "What is the name of the technician whose team is not 'NYY', and count them by a bar chart, show by the total number from high to low."
+  ],
+  "irrelevant_tables": [
+   "repair",
+   "machine"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "349@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date , COUNT(date) FROM weather WHERE zip_code = 94107 AND EVENTS != \"Fog\" AND EVENTS != \"Rain\"  ORDER BY COUNT(date) DESC",
+    "binning": "BIN date BY YEAR"
+   },
+   "VQL": "Visualize BAR SELECT date , COUNT(date) FROM weather WHERE zip_code = 94107 AND EVENTS != \"Fog\" AND EVENTS != \"Rain\"  ORDER BY COUNT(date) DESC BIN date BY YEAR"
+  },
+  "chart": "Bar",
+  "hardness": "Hard",
+  "db_id": "bike_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date",
+   "y_name": "COUNT(date)",
+   "x_data": [
+    [
+     "2014",
+     "2015",
+     "2013"
+    ]
+   ],
+   "y_data": [
+    [
+     275,
+     206,
+     106
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN date BY YEAR",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "On which day has it neither been foggy nor rained in the zip code of 94107, and bin by year, count them by a bar chart, sort by the y axis in desc."
+  ],
+  "irrelevant_tables": [
+   "station",
+   "trip"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1831": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT HIRE_DATE , SUM(SALARY) FROM employees WHERE first_name NOT LIKE '%M%'",
+    "binning": "BIN HIRE_DATE BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT HIRE_DATE , SUM(SALARY) FROM employees WHERE first_name NOT LIKE '%M%' BIN HIRE_DATE BY WEEKDAY"
+  },
+  "chart": "Bar",
+  "hardness": "Hard",
+  "db_id": "hr_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "HIRE_DATE",
+   "y_name": "SUM(SALARY)",
+   "x_data": [
+    [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thur",
+     "Fri",
+     "Sat",
+     "Sun"
+    ]
+   ],
+   "y_data": [
+    [
+     75800,
+     68100,
+     116200,
+     70400,
+     92000,
+     78700,
+     72300
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN HIRE_DATE BY WEEKDAY",
+   "sort": null
+  },
+  "nl_queries": [
+   "For those employees whose first name does not contain the letter M, sum their salary by binning the hire date into the day of week interval for visualizing a bar chart."
+  ],
+  "irrelevant_tables": [
+   "locations",
+   "job_history"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "1991@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Date_Claim_Made , COUNT(Date_Claim_Made) FROM Claims WHERE Amount_Claimed > ( SELECT avg(Amount_Claimed) FROM Claims )  ORDER BY COUNT(Date_Claim_Made) DESC",
+    "binning": "BIN Date_Claim_Made BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT Date_Claim_Made , COUNT(Date_Claim_Made) FROM Claims WHERE Amount_Claimed > ( SELECT avg(Amount_Claimed) FROM Claims )  ORDER BY COUNT(Date_Claim_Made) DESC BIN Date_Claim_Made BY WEEKDAY"
+  },
+  "chart": "Bar",
+  "hardness": "Hard",
+  "db_id": "insurance_policies",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Date_Claim_Made",
+   "y_name": "COUNT(Date_Claim_Made)",
+   "x_data": [
+    [
+     "Fri",
+     "Thur",
+     "Wed",
+     "Tue",
+     "Sun",
+     "Sat",
+     "Mon"
+    ]
+   ],
+   "y_data": [
+    [
+     4,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN Date_Claim_Made BY WEEKDAY",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "For all the claims whose claimed amount is larger than the average, bin the claim date into day of week interval and count them for visualizing a bar chart, order from high to low by the y axis."
+  ],
+  "irrelevant_tables": [
+   "Customer_Policies",
+   "Customers"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1510@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Main_Industry , COUNT(Main_Industry) FROM company WHERE company_id NOT IN (SELECT company_id FROM station_company) GROUP BY Main_Industry ORDER BY COUNT(Main_Industry) ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Main_Industry , COUNT(Main_Industry) FROM company WHERE company_id NOT IN (SELECT company_id FROM station_company) GROUP BY Main_Industry ORDER BY COUNT(Main_Industry) ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Hard",
+  "db_id": "gas_company",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Main_Industry",
+   "y_name": "COUNT(Main_Industry)",
+   "x_data": [
+    [
+     "Conglomerate",
+     "Banking"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     3
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Main_Industry",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Show the number of companies without a gas station in each main industry with a bar chart, could you list from low to high by the Y?"
+  ],
+  "irrelevant_tables": [
+   "gas_station"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "2031@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Date_Payment_Made , COUNT(Date_Payment_Made) FROM Payments WHERE Payment_Method_Code = 'Visa'  ORDER BY COUNT(Date_Payment_Made) ASC",
+    "binning": "BIN Date_Payment_Made BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT Date_Payment_Made , COUNT(Date_Payment_Made) FROM Payments WHERE Payment_Method_Code = 'Visa'  ORDER BY COUNT(Date_Payment_Made) ASC BIN Date_Payment_Made BY WEEKDAY"
+  },
+  "chart": "Bar",
+  "hardness": "Hard",
+  "db_id": "insurance_policies",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Date_Payment_Made",
+   "y_name": "COUNT(Date_Payment_Made)",
+   "x_data": [
+    [
+     "Fri",
+     "Mon",
+     "Thur",
+     "Tue",
+     "Sun",
+     "Wed",
+     "Sat"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     2
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN Date_Payment_Made BY WEEKDAY",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "For those payments processed with Visa, show me the number of payments of each day of the week using a bar chart, and sort total number in ascending order."
+  ],
+  "irrelevant_tables": [
+   "Settlements",
+   "Claims"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "2066@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT cust_name , acc_bal FROM customer WHERE cust_name LIKE '%a%' ORDER BY acc_bal DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT cust_name , acc_bal FROM customer WHERE cust_name LIKE '%a%' ORDER BY acc_bal DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Hard",
+  "db_id": "loan_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "cust_name",
+   "y_name": "acc_bal",
+   "x_data": [
+    [
+     "Mary",
+     "Jack"
+    ]
+   ],
+   "y_data": [
+    [
+     2000,
+     1000
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Find the name and account balance of the customer whose name includes the letter 'a' Visualize them using a bar chart, show y-axis in descending order."
+  ],
+  "irrelevant_tables": [
+   "loan",
+   "bank"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "468@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Openning_year , SUM(Capacity) FROM cinema GROUP BY Openning_year ORDER BY SUM(Capacity) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Openning_year , SUM(Capacity) FROM cinema GROUP BY Openning_year ORDER BY SUM(Capacity) DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "cinema",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Openning_year",
+   "y_name": "SUM(Capacity)",
+   "x_data": [
+    [
+     "2010",
+     "2011",
+     "2012",
+     "2015",
+     "2013",
+     "2009"
+    ]
+   ],
+   "y_data": [
+    [
+     1633,
+     1336,
+     368,
+     364,
+     330,
+     305
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Openning_year",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "A bar chart showing the sum of capacity of cinemas open for each year, and could you show y axis from high to low order?"
+  ],
+  "irrelevant_tables": [
+   "schedule",
+   "film"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1015@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT product_category , count(*) FROM mailshot_campaigns GROUP BY product_category ORDER BY count(*) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT product_category , count(*) FROM mailshot_campaigns GROUP BY product_category ORDER BY count(*) DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "customers_campaigns_ecommerce",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "product_category",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "food",
+     "clothes"
+    ]
+   ],
+   "y_data": [
+    [
+     11,
+     9
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Show all distinct product categories along with the number of mailshots in each category in a bar chart, and show from high to low by the total number please."
+  ],
+  "irrelevant_tables": [
+   "Products",
+   "Mailshot_Customers"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "1032@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT transaction_type , count(*) FROM Financial_transactions GROUP BY transaction_type ORDER BY count(*) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT transaction_type , count(*) FROM Financial_transactions GROUP BY transaction_type ORDER BY count(*) DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "customers_card_transactions",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "transaction_type",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Refund",
+     "Payment"
+    ]
+   ],
+   "y_data": [
+    [
+     9,
+     6
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Show the transaction type and the number of transactions by a bar chart, and display in desc by the y axis."
+  ],
+  "irrelevant_tables": [
+   "Accounts",
+   "Customers_Cards"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "872@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT payment_method_code , count(*) FROM INVOICES GROUP BY payment_method_code ORDER BY payment_method_code DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT payment_method_code , count(*) FROM INVOICES GROUP BY payment_method_code ORDER BY payment_method_code DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "cre_Drama_Workshop_Groups",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "payment_method_code",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Visa",
+     "MasterCard",
+     "American E"
+    ]
+   ],
+   "y_data": [
+    [
+     5,
+     6,
+     4
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "List the distinct payment method codes with the number of orders mad in a bar chart, and could you list by the X-axis in descending?"
+  ],
+  "irrelevant_tables": [
+   "Performers_in_Bookings",
+   "Clients"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1460": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT name , COUNT(name) FROM races WHERE YEAR BETWEEN 2009 AND 2011 GROUP BY name",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT name , COUNT(name) FROM races WHERE YEAR BETWEEN 2009 AND 2011 GROUP BY name"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "formula_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "name",
+   "y_name": "COUNT(name)",
+   "x_data": [
+    [
+     "Abu Dhabi Grand Prix",
+     "Australian Grand Prix",
+     "Bahrain Grand Prix",
+     "Belgian Grand Prix",
+     "Brazilian Grand Prix",
+     "British Grand Prix",
+     "Canadian Grand Prix",
+     "Chinese Grand Prix",
+     "European Grand Prix",
+     "German Grand Prix",
+     "Hungarian Grand Prix",
+     "Indian Grand Prix",
+     "Italian Grand Prix",
+     "Japanese Grand Prix",
+     "Korean Grand Prix",
+     "Malaysian Grand Prix",
+     "Monaco Grand Prix",
+     "Singapore Grand Prix",
+     "Spanish Grand Prix",
+     "Turkish Grand Prix"
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     3,
+     2,
+     3,
+     3,
+     3,
+     2,
+     3,
+     3,
+     3,
+     3,
+     1,
+     3,
+     3,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY name",
+   "sort": null
+  },
+  "nl_queries": [
+   "What are the names of all races held between 2009 and 2011, and count them by a bar chart"
+  ],
+  "irrelevant_tables": [
+   "circuits",
+   "constructorStandings"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2179@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Name , AVG(Price) FROM products GROUP BY Name ORDER BY AVG(Price) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Name , AVG(Price) FROM products GROUP BY Name ORDER BY AVG(Price) DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "manufactory_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Name",
+   "y_name": "AVG(Price)",
+   "x_data": [
+    [
+     "Printer",
+     "Monitor",
+     "Hard drive",
+     "DVD burner",
+     "DVD drive",
+     "ZIP drive",
+     "Memory",
+     "CD drive",
+     "Toner cartridge",
+     "Floppy disk"
+    ]
+   ],
+   "y_data": [
+    [
+     270,
+     240,
+     240,
+     180,
+     165,
+     150,
+     120,
+     90,
+     66,
+     5
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Name",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Bar chart of mean price from each product name, and order mean price in descending order."
+  ],
+  "irrelevant_tables": [
+   "Manufacturers"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "2844@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT origin , count(*) FROM train GROUP BY origin ORDER BY count(*) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT origin , count(*) FROM train GROUP BY origin ORDER BY count(*) DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "station_weather",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "origin",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Kanniyakumari",
+     "Chennai",
+     "Trivandrum",
+     "Quilon",
+     "Nagercoil",
+     "Mumbai",
+     "Madurai",
+     "Guruvayur",
+     "Bangalore"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Find the number of trains starting from each origin Plot them as bar chart, I want to rank in descending by the the total number ."
+  ],
+  "irrelevant_tables": [
+   "station",
+   "weekly_weather"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "726@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT receipt_date , COUNT(receipt_date) FROM Documents  ORDER BY COUNT(receipt_date) DESC",
+    "binning": "BIN receipt_date BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT receipt_date , COUNT(receipt_date) FROM Documents  ORDER BY COUNT(receipt_date) DESC BIN receipt_date BY WEEKDAY"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "cre_Doc_Control_Systems",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "receipt_date",
+   "y_name": "COUNT(receipt_date)",
+   "x_data": [
+    [
+     "Mon",
+     "Fri",
+     "Wed",
+     "Sun",
+     "Sat",
+     "Tue",
+     "Thur"
+    ]
+   ],
+   "y_data": [
+    [
+     4,
+     3,
+     2,
+     2,
+     2,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN receipt_date BY WEEKDAY",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "List the number of documents for each receipt date and bin by weekday in a bar chart, sort y axis from high to low order."
+  ],
+  "irrelevant_tables": [
+   "Documents_Mailed",
+   "Ref_Document_Types"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "17@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Rank , count(Rank) FROM Faculty GROUP BY Rank ORDER BY count(Rank) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Rank , count(Rank) FROM Faculty GROUP BY Rank ORDER BY count(Rank) DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "activity_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Rank",
+   "y_name": "count(Rank)",
+   "x_data": [
+    [
+     "Professor",
+     "AsstProf",
+     "Instructor",
+     "AssocProf"
+    ]
+   ],
+   "y_data": [
+    [
+     27,
+     15,
+     8,
+     8
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Rank",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Bar chart of total number by each rank, sort from high to low by the Y."
+  ],
+  "irrelevant_tables": [
+   "Participates_in",
+   "Student"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "2349@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT brand , COUNT(brand) FROM camera_lens GROUP BY brand ORDER BY COUNT(brand) ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT brand , COUNT(brand) FROM camera_lens GROUP BY brand ORDER BY COUNT(brand) ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "mountain_photos",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "brand",
+   "y_name": "COUNT(brand)",
+   "x_data": [
+    [
+     "Schneider Kreuznach",
+     "Olympus",
+     "Panasonic",
+     "Sigma"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     3,
+     3,
+     3
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY brand",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Group and count brand for each camera lens using a bar chart, and rank in asc by the total number."
+  ],
+  "irrelevant_tables": [
+   "photos",
+   "mountain"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "3290@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT year , count(*) FROM matches ORDER BY count(*) ASC",
+    "binning": "BIN year BY YEAR"
+   },
+   "VQL": "Visualize BAR SELECT year , count(*) FROM matches ORDER BY count(*) ASC BIN year BY YEAR"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "wta_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "year",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "2014",
+     "2015",
+     "2013",
+     "2017",
+     "2016"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     12,
+     108,
+     158
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN year BY YEAR",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Show me a bar chart for how many matches were played each year?, and order from low to high by the y axis."
+  ],
+  "irrelevant_tables": [
+   "rankings"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "59@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT city_code , count(*) FROM Student GROUP BY city_code ORDER BY count(*) ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT city_code , count(*) FROM Student GROUP BY city_code ORDER BY count(*) ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "allergy_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "city_code",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "ATL",
+     "BOS",
+     "CHI",
+     "DAL",
+     "DET",
+     "HOU",
+     "LON",
+     "LOS",
+     "NAR",
+     "PEK",
+     "ROC",
+     "SFO",
+     "YYZ",
+     "HKG",
+     "NYC",
+     "PHL",
+     "WAS",
+     "BAL",
+     "PIT"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Show all cities and corresponding number of students by a bar chart, and could you sort in ascending by the the total number ?"
+  ],
+  "irrelevant_tables": [
+   "Has_Allergy",
+   "Allergy_Type"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "465@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Openning_year , COUNT(Openning_year) FROM cinema GROUP BY Openning_year ORDER BY COUNT(Openning_year) ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Openning_year , COUNT(Openning_year) FROM cinema GROUP BY Openning_year ORDER BY COUNT(Openning_year) ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "cinema",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Openning_year",
+   "y_name": "COUNT(Openning_year)",
+   "x_data": [
+    [
+     "2009",
+     "2012",
+     "2013",
+     "2015",
+     "2010",
+     "2011"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     1,
+     3,
+     3
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Openning_year",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Tell me how many cinemas open for each year in a bar chart, and sort Y in ascending order please."
+  ],
+  "irrelevant_tables": [
+   "schedule",
+   "film"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "2585@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Position , COUNT(Position) FROM pilot GROUP BY Position ORDER BY Position ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Position , COUNT(Position) FROM pilot GROUP BY Position ORDER BY Position ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "pilot_record",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Position",
+   "y_name": "COUNT(Position)",
+   "x_data": [
+    [
+     "Center Team",
+     "Forward Team",
+     "Forward-Center Team"
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Position",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Bar chart of the number of position from each position, and list in ascending by the Position."
+  ],
+  "irrelevant_tables": [
+   "pilot_record",
+   "aircraft"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "2317@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Draft_Class , Draft_Pick_Number FROM match_season WHERE POSITION = \"Defender\" ORDER BY Draft_Class ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Draft_Class , Draft_Pick_Number FROM match_season WHERE POSITION = \"Defender\" ORDER BY Draft_Class ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "match_season",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Draft_Class",
+   "y_name": "Draft_Pick_Number",
+   "x_data": [
+    [
+     "1996 MLS Inaugural Player Draft",
+     "1999 MLS College Draft",
+     "2000 MLS SuperDraft",
+     "2005 MLS SuperDraft",
+     "2006 MLS SuperDraft",
+     "2008 MLS SuperDraft",
+     "2009 MLS SuperDraft"
+    ]
+   ],
+   "y_data": [
+    [
+     87,
+     5,
+     4,
+     9,
+     37,
+     4,
+     3
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Show me a bar chart for what are the draft pick numbers and draft classes for players who play the Defender position?, could you list by the x axis in ascending?"
+  ],
+  "irrelevant_tables": [
+   "team",
+   "country"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "2652": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Builder , COUNT(Builder) FROM railway GROUP BY Builder ORDER BY Builder ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Builder , COUNT(Builder) FROM railway GROUP BY Builder ORDER BY Builder ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "railway",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Builder",
+   "y_name": "COUNT(Builder)",
+   "x_data": [
+    [
+     "Avonside",
+     "GER Hartford",
+     "GER Stratford",
+     "GNR Doncaster",
+     "GWR Swindon",
+     "MR Derby",
+     "SECR Ashford",
+     "Stephenson",
+     "Swindon Works"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Builder",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "A bar chart for listing the number of the builders of railways in ascending alphabetical order."
+  ],
+  "irrelevant_tables": [
+   "railway_manage",
+   "manager"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "2459@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT job , avg(age) FROM Person GROUP BY job ORDER BY avg(age) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT job , avg(age) FROM Person GROUP BY job ORDER BY avg(age) DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "network_2",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "job",
+   "y_name": "avg(age)",
+   "x_data": [
+    [
+     "doctor",
+     "engineer",
+     "student"
+    ]
+   ],
+   "y_data": [
+    [
+     45,
+     35,
+     25.5
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Bar chart x axis job y axis the average of age, list by the y-axis in desc."
+  ],
+  "irrelevant_tables": [
+   "PersonFriend"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1407@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT destination , COUNT(destination) FROM Flight GROUP BY destination ORDER BY COUNT(destination) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT destination , COUNT(destination) FROM Flight GROUP BY destination ORDER BY COUNT(destination) DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "flight_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "destination",
+   "y_name": "COUNT(destination)",
+   "x_data": [
+    [
+     "Honolulu",
+     "Washington D.C.",
+     "Tokyo",
+     "Sydney",
+     "New York",
+     "Los Angeles",
+     "Dallas",
+     "Chicago",
+     "Boston"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY destination",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "How many flights in each destination city? Return a bar chart, and list in descending by the y axis please."
+  ],
+  "irrelevant_tables": [
+   "aircraft",
+   "certificate"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "3261@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Result , COUNT(Result) FROM acceptance GROUP BY Result ORDER BY COUNT(Result) ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Result , COUNT(Result) FROM acceptance GROUP BY Result ORDER BY COUNT(Result) ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "workshop_paper",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Result",
+   "y_name": "COUNT(Result)",
+   "x_data": [
+    [
+     "Accepted",
+     "Rejected"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     4
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Result",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Group by the result and count them by a bar chart, rank from low to high by the Y."
+  ],
+  "irrelevant_tables": [
+   "workshop",
+   "submission"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "3038@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Name , COUNT(Name) FROM train GROUP BY Name ORDER BY Name DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Name , COUNT(Name) FROM train GROUP BY Name ORDER BY Name DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "train_station",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Name",
+   "y_name": "COUNT(Name)",
+   "x_data": [
+    [
+     "Quilon Fast Passenger",
+     "Parasuram Express",
+     "Madurai Fast Passenger",
+     "Jayanthi Janatha Express",
+     "Island Express",
+     "Guruvayur Express",
+     "Ananthapuri Express"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Name",
+   "sort": {
+    "channel": "x",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Visualize a bar chart, group by name and compute each group's total number, could you display Name in descending order please?"
+  ],
+  "irrelevant_tables": [
+   "train_station",
+   "station"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "1071": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Venue , COUNT(Venue) FROM debate GROUP BY Venue ORDER BY Num_of_Audience ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Venue , COUNT(Venue) FROM debate GROUP BY Venue ORDER BY Num_of_Audience ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "debate",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Venue",
+   "y_name": "COUNT(Venue)",
+   "x_data": [
+    [
+     "Abu Dhabi , UAE",
+     "Doha , Qatar",
+     "Dubai , UAE",
+     "Manama , Bahrain"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     3
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Venue",
+   "sort": null
+  },
+  "nl_queries": [
+   "List the venues of debates in ascending order of the number of audience, and count them by a bar chart"
+  ],
+  "irrelevant_tables": [
+   "debate_people",
+   "people"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2655@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Builder , COUNT(*) FROM railway GROUP BY Builder ORDER BY Builder ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Builder , COUNT(*) FROM railway GROUP BY Builder ORDER BY Builder ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "railway",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Builder",
+   "y_name": "COUNT(*)",
+   "x_data": [
+    [
+     "Avonside",
+     "GER Hartford",
+     "GER Stratford",
+     "GNR Doncaster",
+     "GWR Swindon",
+     "MR Derby",
+     "SECR Ashford",
+     "Stephenson",
+     "Swindon Works"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Show different builders of railways, along with the corresponding number of railways using each builder by a bar chart, and order x-axis in ascending order."
+  ],
+  "irrelevant_tables": [
+   "train",
+   "manager"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "445@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Directed_by , count(*) FROM film GROUP BY directed_by ORDER BY Directed_by ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Directed_by , count(*) FROM film GROUP BY directed_by ORDER BY Directed_by ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "cinema",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Directed_by",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Bill Schreiner",
+     "Jesus Salvador Trevi\u00f1o"
+    ]
+   ],
+   "y_data": [
+    [
+     4,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "List all directors along with the number of films directed by each director Plot them as bar chart, display in ascending by the x-axis."
+  ],
+  "irrelevant_tables": [
+   "schedule",
+   "cinema"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "654@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT dept_name , count(*) FROM student GROUP BY dept_name ORDER BY dept_name DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT dept_name , count(*) FROM student GROUP BY dept_name ORDER BY dept_name DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "college_2",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "dept_name",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Statistics",
+     "Psychology",
+     "Pol. Sci.",
+     "Physics",
+     "Mech. Eng.",
+     "Math",
+     "Marketing",
+     "Languages",
+     "History",
+     "Geology",
+     "Finance",
+     "English",
+     "Elec. Eng.",
+     "Cybernetics",
+     "Comp. Sci.",
+     "Civil Eng.",
+     "Biology",
+     "Athletics",
+     "Astronomy",
+     "Accounting"
+    ]
+   ],
+   "y_data": [
+    [
+     85,
+     100,
+     109,
+     96,
+     105,
+     91,
+     85,
+     119,
+     117,
+     92,
+     97,
+     95,
+     98,
+     86,
+     108,
+     120,
+     100,
+     92,
+     106,
+     99
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Find the total number of students in each department Show bar chart, and rank x-axis in desc order."
+  ],
+  "irrelevant_tables": [
+   "takes",
+   "time_slot"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "827@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Document_Type_Code , count(*) FROM Documents GROUP BY document_type_code ORDER BY count(*) ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Document_Type_Code , count(*) FROM Documents GROUP BY document_type_code ORDER BY count(*) ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "cre_Docs_and_Epenses",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Document_Type_Code",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "FM",
+     "CV",
+     "PP",
+     "BK"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     3,
+     5,
+     6
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "List document type codes and the number of documents in each code Visualize by bar chart, sort from low to high by the Y."
+  ],
+  "irrelevant_tables": [
+   "Ref_Budget_Codes",
+   "Projects"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "863@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Actual_Delivery_Date , COUNT(Actual_Delivery_Date) FROM BOOKINGS  ORDER BY COUNT(Actual_Delivery_Date) ASC",
+    "binning": "BIN Actual_Delivery_Date BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT Actual_Delivery_Date , COUNT(Actual_Delivery_Date) FROM BOOKINGS  ORDER BY COUNT(Actual_Delivery_Date) ASC BIN Actual_Delivery_Date BY WEEKDAY"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "cre_Drama_Workshop_Groups",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Actual_Delivery_Date",
+   "y_name": "COUNT(Actual_Delivery_Date)",
+   "x_data": [
+    [
+     "Tue",
+     "Wed",
+     "Mon",
+     "Sat",
+     "Sun",
+     "Thur",
+     "Fri"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN Actual_Delivery_Date BY WEEKDAY",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Show all the actual delivery dates and bin by weekday in a bar chart, could you display how many actual delivery date in ascending order?"
+  ],
+  "irrelevant_tables": [
+   "Order_Items",
+   "Invoices"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "1010@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT state_province_county , count(*) FROM addresses GROUP BY state_province_county ORDER BY state_province_county DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT state_province_county , count(*) FROM addresses GROUP BY state_province_county ORDER BY state_province_county DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "customers_and_products_contacts",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "state_province_county",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Virginia",
+     "Vermont",
+     "SouthDakota",
+     "Oregon",
+     "Oklahoma",
+     "Nevada",
+     "Maryland",
+     "Maine",
+     "Louisiana",
+     "Kentucky",
+     "Illinois",
+     "Idaho",
+     "District of Columbia",
+     "Colorado"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Show each state and the number of addresses in each state Show bar chart, rank X in desc order."
+  ],
+  "irrelevant_tables": [
+   "Customer_Address_History",
+   "Products"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1122@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT payment_method_code , count(*) FROM customers GROUP BY payment_method_code ORDER BY count(*) ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT payment_method_code , count(*) FROM customers GROUP BY payment_method_code ORDER BY count(*) ASC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "department_store",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "payment_method_code",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Direct Debit",
+     "Credit Card"
+    ]
+   ],
+   "y_data": [
+    [
+     5,
+     10
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "A bar chart about how many customers use each payment method?, order Y in asc order."
+  ],
+  "irrelevant_tables": [
+   "Products",
+   "Product_Suppliers"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "2703": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT donator_name , sum(amount) FROM endowment GROUP BY donator_name ORDER BY sum(amount) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT donator_name , sum(amount) FROM endowment GROUP BY donator_name ORDER BY sum(amount) DESC"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "school_finance",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "donator_name",
+   "y_name": "sum(amount)",
+   "x_data": [
+    [
+     "San Jos\u00e9 de Ocoa",
+     "Valverde",
+     "Distrito Nacional",
+     "Monte Plata",
+     "San Crist\u00f3bal",
+     "Santo Domingo Este",
+     "Santiago",
+     "La Vega",
+     "Duarte",
+     "Com. Dom. En Estados Unidos",
+     "Peravia"
+    ]
+   ],
+   "y_data": [
+    [
+     9.83,
+     9.73,
+     9.55,
+     9.51,
+     9.05,
+     8.99,
+     8.85,
+     8.82,
+     8.53,
+     8.43,
+     8.33
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "List each donator name and the amount of endowment in descending order of the amount of endowment by a bar chart."
+  ],
+  "irrelevant_tables": [
+   "School",
+   "budget"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "3007@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date_of_transaction , COUNT(date_of_transaction) FROM TRANSACTIONS  ORDER BY COUNT(date_of_transaction) ASC",
+    "binning": "BIN date_of_transaction BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT date_of_transaction , COUNT(date_of_transaction) FROM TRANSACTIONS  ORDER BY COUNT(date_of_transaction) ASC BIN date_of_transaction BY WEEKDAY"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "tracking_share_transactions",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_of_transaction",
+   "y_name": "COUNT(date_of_transaction)",
+   "x_data": [
+    [
+     "Thur",
+     "Mon",
+     "Sat",
+     "Fri",
+     "Tue",
+     "Wed",
+     "Sun"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     1,
+     1,
+     3,
+     3,
+     3,
+     4
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN date_of_transaction BY WEEKDAY",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Show me a bar chart that bin all date of transactions into the weekday interval and the y-axis is their total number, and show y-axis in ascending order."
+  ],
+  "irrelevant_tables": [
+   "Ref_Transaction_Types",
+   "Purchases"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1185@y_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date_departed , COUNT(date_departed) FROM Dogs  ORDER BY COUNT(date_departed) DESC",
+    "binning": "BIN date_departed BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT date_departed , COUNT(date_departed) FROM Dogs  ORDER BY COUNT(date_departed) DESC BIN date_departed BY WEEKDAY"
+  },
+  "chart": "Bar",
+  "hardness": "Medium",
+  "db_id": "dog_kennels",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_departed",
+   "y_name": "COUNT(date_departed)",
+   "x_data": [
+    [
+     "Sun",
+     "Sat",
+     "Wed",
+     "Tue",
+     "Thur",
+     "Mon",
+     "Fri"
+    ]
+   ],
+   "y_data": [
+    [
+     12,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN date_departed BY WEEKDAY",
+   "sort": {
+    "channel": "y",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "List the number of dogs departed in each day with a bar chart that bins departed date by weekday, and sort in desc by the the number of date departed."
+  ],
+  "irrelevant_tables": [
+   "Professionals",
+   "Sizes"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "1976": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT bedType , avg(basePrice) FROM Rooms GROUP BY bedType",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT bedType , avg(basePrice) FROM Rooms GROUP BY bedType"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "inn_1",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "bedType",
+   "y_name": "avg(basePrice)",
+   "x_data": [
+    [
+     "Double",
+     "King",
+     "Queen"
+    ]
+   ],
+   "y_data": [
+    [
+     100,
+     181.25,
+     150
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Return a pie on what is the average base price of different bed type? List bed type and average base price."
+  ],
+  "irrelevant_tables": [
+   "Reservations"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "2416": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Name , Level_of_membership FROM visitor WHERE Level_of_membership > 4",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Name , Level_of_membership FROM visitor WHERE Level_of_membership > 4"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "museum_visit",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Name",
+   "y_name": "Level_of_membership",
+   "x_data": [
+    [
+     "Fernando Gago",
+     "Gonzalo Higua\u00edn ",
+     "Guti Midfielder"
+    ]
+   ],
+   "y_data": [
+    [
+     6,
+     8,
+     5
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Find the name and membership level of the visitors whose membership level is higher than 4. Plot them as pie chart."
+  ],
+  "irrelevant_tables": [
+   "museum"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "708": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Police_force , COUNT(*) FROM county_public_safety GROUP BY Police_force",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Police_force , COUNT(*) FROM county_public_safety GROUP BY Police_force"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "county_public_safety",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Police_force",
+   "y_name": "COUNT(*)",
+   "x_data": [
+    [
+     "Abbotsford Police Department",
+     "Central Saanich Police",
+     "RCMP"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     4
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Pie chart. how many counties correspond to each police force?"
+  ],
+  "irrelevant_tables": [
+   "city"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "971": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT transaction_type , sum(transaction_amount) FROM Financial_transactions GROUP BY transaction_type",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT transaction_type , sum(transaction_amount) FROM Financial_transactions GROUP BY transaction_type"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "customers_and_invoices",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "transaction_type",
+   "y_name": "sum(transaction_amount)",
+   "x_data": [
+    [
+     "Payment",
+     "Refund"
+    ]
+   ],
+   "y_data": [
+    [
+     8743.15,
+     11192.69
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the transaction types and the total amount of transactions with a pie chart."
+  ],
+  "irrelevant_tables": [
+   "Order_Items",
+   "Customers"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "2764": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Type , avg(Tonnage) FROM ship GROUP BY TYPE",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Type , avg(Tonnage) FROM ship GROUP BY TYPE"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "ship_mission",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Type",
+   "y_name": "avg(Tonnage)",
+   "x_data": [
+    [
+     "Battle ship",
+     "Cargo ship"
+    ]
+   ],
+   "y_data": [
+    [
+     4845,
+     3932.2
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show different types of ships and the average tonnage of ships of each type in a pie chart."
+  ],
+  "irrelevant_tables": [
+   "mission"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "1090": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Country , COUNT(*) FROM member GROUP BY Country",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Country , COUNT(*) FROM member GROUP BY Country"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "decoration_competition",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Country",
+   "y_name": "COUNT(*)",
+   "x_data": [
+    [
+     "Canada",
+     "United States"
+    ]
+   ],
+   "y_data": [
+    [
+     4,
+     6
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the different countries and the number of members from each by a pie chart."
+  ],
+  "irrelevant_tables": [
+   "round",
+   "college"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "2759": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Nationality , COUNT(Nationality) FROM ship GROUP BY Nationality",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Nationality , COUNT(Nationality) FROM ship GROUP BY Nationality"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "ship_mission",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Nationality",
+   "y_name": "COUNT(Nationality)",
+   "x_data": [
+    [
+     "United Kingdom",
+     "United States"
+    ]
+   ],
+   "y_data": [
+    [
+     5,
+     3
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Nationality",
+   "sort": null
+  },
+  "nl_queries": [
+   "A pie chart showing the total number of each ship's nationality."
+  ],
+  "irrelevant_tables": [
+   "mission"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "3264": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Result , COUNT(Result) FROM acceptance GROUP BY Result",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Result , COUNT(Result) FROM acceptance GROUP BY Result"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "workshop_paper",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Result",
+   "y_name": "COUNT(Result)",
+   "x_data": [
+    [
+     "Accepted",
+     "Rejected"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     4
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Result",
+   "sort": null
+  },
+  "nl_queries": [
+   "Compute the proportion of acceptance result, and return a pie chart."
+  ],
+  "irrelevant_tables": [
+   "submission",
+   "workshop"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "2350": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT color , COUNT(color) FROM photos GROUP BY color",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT color , COUNT(color) FROM photos GROUP BY color"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "mountain_photos",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "color",
+   "y_name": "COUNT(color)",
+   "x_data": [
+    [
+     "Black/White",
+     "RBG"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     8
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY color",
+   "sort": null
+  },
+  "nl_queries": [
+   "Group and count the color scheme for all the photos using a pie chart."
+  ],
+  "irrelevant_tables": [
+   "camera_lens",
+   "mountain"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "2506": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Location , COUNT(Location) FROM party GROUP BY Location",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Location , COUNT(Location) FROM party GROUP BY Location"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "party_host",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Location",
+   "y_name": "COUNT(Location)",
+   "x_data": [
+    [
+     "Heineken Music Hall Amsterdam",
+     "Hemkade 48 Zaandam",
+     "Hemkade 48 Zaandam, Heineken Music Hall Amsterdam",
+     "RAI Amsterdam",
+     "Various locations"
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     2,
+     1,
+     1,
+     2
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Location",
+   "sort": null
+  },
+  "nl_queries": [
+   "Count the total number of different locations of parties using a pie chart."
+  ],
+  "irrelevant_tables": [
+   "party_host",
+   "host"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "2440": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Result , COUNT(Result) FROM music_festival GROUP BY Result",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Result , COUNT(Result) FROM music_festival GROUP BY Result"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "music_4",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Result",
+   "y_name": "COUNT(Result)",
+   "x_data": [
+    [
+     "Awarded",
+     "Nominated"
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     6
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Result",
+   "sort": null
+  },
+  "nl_queries": [
+   "Return the results of all music festivals using a pie chart."
+  ],
+  "irrelevant_tables": [
+   "artist",
+   "volume"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "95": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT apt_type_code , min(room_count) FROM Apartments GROUP BY apt_type_code",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT apt_type_code , min(room_count) FROM Apartments GROUP BY apt_type_code"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "apartment_rentals",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "apt_type_code",
+   "y_name": "min(room_count)",
+   "x_data": [
+    [
+     "Duplex",
+     "Flat",
+     "Studio"
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     3,
+     6
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the minimum room count of apartments in different type with a pie chart."
+  ],
+  "irrelevant_tables": [
+   "Apartment_Buildings",
+   "Apartment_Bookings"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "1968": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT decor , avg(basePrice) FROM Rooms GROUP BY decor",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT decor , avg(basePrice) FROM Rooms GROUP BY decor"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "inn_1",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "decor",
+   "y_name": "avg(basePrice)",
+   "x_data": [
+    [
+     "modern",
+     "rustic",
+     "traditional"
+    ]
+   ],
+   "y_data": [
+    [
+     112.5,
+     162.5,
+     187.5
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the average price of the rooms in different decor using a pie chart."
+  ],
+  "irrelevant_tables": [
+   "Reservations"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "2881": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT course_name , COUNT(course_name) FROM courses GROUP BY course_name",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT course_name , COUNT(course_name) FROM courses GROUP BY course_name"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "student_assessment",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "course_name",
+   "y_name": "COUNT(course_name)",
+   "x_data": [
+    [
+     "English",
+     "French",
+     "data structure",
+     "statistics",
+     "database",
+     "Art history"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY course_name",
+   "sort": null
+  },
+  "nl_queries": [
+   "Give me a pie chart show the proportion of the number of course names in the course table."
+  ],
+  "irrelevant_tables": [
+   "Candidates",
+   "Student_Course_Attendance"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "1971": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT decor , min(basePrice) FROM Rooms GROUP BY decor",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT decor , min(basePrice) FROM Rooms GROUP BY decor"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "inn_1",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "decor",
+   "y_name": "min(basePrice)",
+   "x_data": [
+    [
+     "modern",
+     "rustic",
+     "traditional"
+    ]
+   ],
+   "y_data": [
+    [
+     75,
+     150,
+     150
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "What is the proportion of the minimum price of the rooms for each different decor? Show me a pie chart!"
+  ],
+  "irrelevant_tables": [
+   "Reservations"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "2009": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Payment_Method_Code , COUNT(Payment_Method_Code) FROM Payments GROUP BY Payment_Method_Code",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Payment_Method_Code , COUNT(Payment_Method_Code) FROM Payments GROUP BY Payment_Method_Code"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "insurance_policies",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Payment_Method_Code",
+   "y_name": "COUNT(Payment_Method_Code)",
+   "x_data": [
+    [
+     "American Express",
+     "Discover Card",
+     "MasterCard",
+     "Visa"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     3,
+     7,
+     4
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Payment_Method_Code",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show me the proportion of each payment method code using a pie chart."
+  ],
+  "irrelevant_tables": [
+   "Customer_Policies",
+   "Settlements"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "1021": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT outcome_code , count(*) FROM mailshot_customers GROUP BY outcome_code",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT outcome_code , count(*) FROM mailshot_customers GROUP BY outcome_code"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "customers_campaigns_ecommerce",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "outcome_code",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "No Response",
+     "Order"
+    ]
+   ],
+   "y_data": [
+    [
+     5,
+     10
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the outcome code of mailshots along with the number of mailshots in each outcome code with a pie chart."
+  ],
+  "irrelevant_tables": [
+   "Mailshot_Campaigns",
+   "Customer_Addresses"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "2526": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Minister , COUNT(Minister) FROM party GROUP BY Minister",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Minister , COUNT(Minister) FROM party GROUP BY Minister"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "party_people",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Minister",
+   "y_name": "COUNT(Minister)",
+   "x_data": [
+    [
+     "Dr. Kwame Nkrumah (MP)",
+     "Ebenezer Ako-Adjei (MP)",
+     "Imoru Egala (MP)",
+     "Kojo Botsio (MP)"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     2,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Minister",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the proportion of all ministers using a pie chart."
+  ],
+  "irrelevant_tables": [
+   "region",
+   "member"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "3139": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT All_Games , All_Games_Percent FROM basketball_match",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT All_Games , All_Games_Percent FROM basketball_match"
+  },
+  "chart": "Pie",
+  "hardness": "Easy",
+  "db_id": "university_basketball",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "All_Games",
+   "y_name": "All_Games_Percent",
+   "x_data": [
+    [
+     "35-2",
+     "28-6",
+     "24-10",
+     "21-14"
+    ]
+   ],
+   "y_data": [
+    [
+     0.946,
+     0.8240000000000001,
+     0.706,
+     0.6
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Create a pie chart showing all_games_percent across all games."
+  ],
+  "irrelevant_tables": [
+   "university"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "1807": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT FIRST_NAME , COUNT(FIRST_NAME) FROM employees WHERE first_name LIKE '%m' GROUP BY FIRST_NAME",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT FIRST_NAME , COUNT(FIRST_NAME) FROM employees WHERE first_name LIKE '%m' GROUP BY FIRST_NAME"
+  },
+  "chart": "Pie",
+  "hardness": "Hard",
+  "db_id": "hr_1",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "FIRST_NAME",
+   "y_name": "COUNT(FIRST_NAME)",
+   "x_data": [
+    [
+     "Adam",
+     "Payam",
+     "William"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     2
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY FIRST_NAME",
+   "sort": null
+  },
+  "nl_queries": [
+   "For employees with first names that end with the letter 'm', groups and counts the first name to visualize a pie graph."
+  ],
+  "irrelevant_tables": [
+   "job_history",
+   "regions"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "93": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT gender_code , COUNT(*) FROM Guests GROUP BY gender_code ORDER BY COUNT(*) DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT gender_code , COUNT(*) FROM Guests GROUP BY gender_code ORDER BY COUNT(*) DESC"
+  },
+  "chart": "Pie",
+  "hardness": "Medium",
+  "db_id": "apartment_rentals",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "gender_code",
+   "y_name": "COUNT(*)",
+   "x_data": [
+    [
+     "Female",
+     "Male",
+     "Unknown"
+    ]
+   ],
+   "y_data": [
+    [
+     9,
+     3,
+     3
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show each gender code and the corresponding count of guests sorted by the count in descending order by a pie chart."
+  ],
+  "irrelevant_tables": [
+   "Apartment_Buildings",
+   "Apartment_Bookings"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "252": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT other_details , SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT other_details , SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC"
+  },
+  "chart": "Pie",
+  "hardness": "Medium",
+  "db_id": "behavior_monitoring",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "other_details",
+   "y_name": "SUM(monthly_rental)",
+   "x_data": [
+    [
+     "apartment",
+     "house"
+    ]
+   ],
+   "y_data": [
+    [
+     7345,
+     11469
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY other_details",
+   "sort": null
+  },
+  "nl_queries": [
+   "Return a pie chart about the proportion of  other_details and the sum of monthly_rental."
+  ],
+  "irrelevant_tables": [
+   "Detention",
+   "Students_in_Detention"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "3268": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Continent , avg(LifeExpectancy) FROM country GROUP BY Continent HAVING avg(LifeExpectancy) < 72",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Continent , avg(LifeExpectancy) FROM country GROUP BY Continent HAVING avg(LifeExpectancy) < 72"
+  },
+  "chart": "Pie",
+  "hardness": "Medium",
+  "db_id": "world_1",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Continent",
+   "y_name": "avg(LifeExpectancy)",
+   "x_data": [
+    [
+     "Africa",
+     "Asia",
+     "Oceania",
+     "South America"
+    ]
+   ],
+   "y_data": [
+    [
+     52.57192982456139,
+     67.44117647058825,
+     69.715,
+     70.94615384615386
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "A pie chart shows the average life expectancy for each continent where the average life expectancy is shorter than 72."
+  ],
+  "irrelevant_tables": [
+   "countrylanguage",
+   "city"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "2065": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT cust_name , acc_bal FROM customer WHERE cust_name LIKE '%a%'",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT cust_name , acc_bal FROM customer WHERE cust_name LIKE '%a%'"
+  },
+  "chart": "Pie",
+  "hardness": "Medium",
+  "db_id": "loan_1",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "cust_name",
+   "y_name": "acc_bal",
+   "x_data": [
+    [
+     "Mary",
+     "Jack"
+    ]
+   ],
+   "y_data": [
+    [
+     2000,
+     1000
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Find the name and account balance of the customer whose name includes the letter 'a'. Show a pie chart."
+  ],
+  "irrelevant_tables": [
+   "loan",
+   "bank"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "21": {
+  "vis_query": {
+   "vis_part": "Visualize PIE",
+   "data_part": {
+    "sql_part": "SELECT Sex , count(*) FROM Faculty WHERE rank = \"AsstProf\" GROUP BY sex",
+    "binning": ""
+   },
+   "VQL": "Visualize PIE SELECT Sex , count(*) FROM Faculty WHERE rank = \"AsstProf\" GROUP BY sex"
+  },
+  "chart": "Pie",
+  "hardness": "Medium",
+  "db_id": "activity_1",
+  "vis_obj": {
+   "chart": "pie",
+   "x_name": "Sex",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "F",
+     "M"
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     12
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the number of male and female assistant professors with a pie chart."
+  ],
+  "irrelevant_tables": [
+   "Activity",
+   "Student"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "789": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Calendar_Date , Day_Number FROM Ref_calendar",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Calendar_Date , Day_Number FROM Ref_calendar"
+  },
+  "chart": "Line",
+  "hardness": "Easy",
+  "db_id": "cre_Doc_Tracking_DB",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Calendar_Date",
+   "y_name": "Day_Number",
+   "x_data": [
+    [
+     "1972-03-31",
+     "1976-06-15",
+     "1985-05-13",
+     "1986-10-14",
+     "1987-11-05",
+     "1988-02-01",
+     "1994-11-15",
+     "1995-01-01",
+     "1997-03-10",
+     "2007-05-28",
+     "2008-06-08",
+     "2009-08-18",
+     "2010-11-26",
+     "2012-07-03",
+     "2017-01-06"
+    ]
+   ],
+   "y_data": [
+    [
+     5,
+     7,
+     7,
+     1,
+     3,
+     8,
+     9,
+     1,
+     7,
+     2,
+     3,
+     8,
+     7,
+     7,
+     8
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show all calendar dates and day Numbers in a line chart."
+  ],
+  "irrelevant_tables": [
+   "Ref_Document_Types",
+   "Roles"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "3210@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Open_Date , COUNT(Open_Date) FROM Church GROUP BY Open_Date ORDER BY Open_Date DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Open_Date , COUNT(Open_Date) FROM Church GROUP BY Open_Date ORDER BY Open_Date DESC"
+  },
+  "chart": "Line",
+  "hardness": "Easy",
+  "db_id": "wedding",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Open_Date",
+   "y_name": "COUNT(Open_Date)",
+   "x_data": [
+    [
+     "1844",
+     "1843",
+     "1842",
+     "1841",
+     "1840",
+     "1839",
+     "1838",
+     "1837",
+     "1836",
+     "1835",
+     "1834",
+     "1833",
+     "1832",
+     "1831",
+     "1830"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN Open_Date BY TIME",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Show me a line chart of how the number of open date change over the open date, list by the Open_Date in asc please."
+  ],
+  "irrelevant_tables": [
+   "wedding",
+   "people"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "3247@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Year , max(Score) FROM WINE GROUP BY Year ORDER BY Year ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Year , max(Score) FROM WINE GROUP BY Year ORDER BY Year ASC"
+  },
+  "chart": "Line",
+  "hardness": "Easy",
+  "db_id": "wine_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Year",
+   "y_name": "max(Score)",
+   "x_data": [
+    [
+     "2004",
+     "2005",
+     "2006",
+     "2007",
+     "2008",
+     "2009",
+     "2066"
+    ]
+   ],
+   "y_data": [
+    [
+     92,
+     95,
+     98,
+     98,
+     95,
+     95,
+     88
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Draw a line chart to show what are the maximum score of wines in each year, and show in asc by the X."
+  ],
+  "irrelevant_tables": [
+   "appellations",
+   "grapes"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1869@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT HIRE_DATE , SALARY FROM employees ORDER BY HIRE_DATE ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT HIRE_DATE , SALARY FROM employees ORDER BY HIRE_DATE ASC"
+  },
+  "chart": "Line",
+  "hardness": "Easy",
+  "db_id": "hr_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "HIRE_DATE",
+   "y_name": "SALARY",
+   "x_data": [
+    [
+     "1987-06-17",
+     "1987-06-18",
+     "1987-06-19",
+     "1987-06-20",
+     "1987-06-21",
+     "1987-06-22",
+     "1987-06-23",
+     "1987-06-24",
+     "1987-06-25",
+     "1987-06-26",
+     "1987-06-27",
+     "1987-06-28",
+     "1987-06-29",
+     "1987-06-30",
+     "1987-07-01",
+     "1987-07-02",
+     "1987-07-03",
+     "1987-07-04",
+     "1987-07-05",
+     "1987-07-06",
+     "1987-07-07",
+     "1987-07-08",
+     "1987-07-09",
+     "1987-07-10",
+     "1987-07-11",
+     "1987-07-12",
+     "1987-07-13",
+     "1987-07-14",
+     "1987-07-15",
+     "1987-07-16",
+     "1987-07-17",
+     "1987-07-18",
+     "1987-07-19",
+     "1987-07-20",
+     "1987-07-21",
+     "1987-07-22",
+     "1987-07-23",
+     "1987-07-24",
+     "1987-07-25",
+     "1987-07-26",
+     "1987-07-27",
+     "1987-07-28",
+     "1987-07-29",
+     "1987-07-30",
+     "1987-07-31",
+     "1987-08-01",
+     "1987-08-02",
+     "1987-08-03",
+     "1987-08-04",
+     "1987-08-05",
+     "1987-08-06",
+     "1987-08-07",
+     "1987-08-08",
+     "1987-08-09",
+     "1987-08-10",
+     "1987-08-11",
+     "1987-08-12",
+     "1987-08-13",
+     "1987-08-14",
+     "1987-08-15",
+     "1987-08-16",
+     "1987-08-17",
+     "1987-08-18",
+     "1987-08-19",
+     "1987-08-20",
+     "1987-08-21",
+     "1987-08-22",
+     "1987-08-23",
+     "1987-08-24",
+     "1987-08-25",
+     "1987-08-26",
+     "1987-08-27",
+     "1987-08-28",
+     "1987-08-29",
+     "1987-08-30",
+     "1987-08-31",
+     "1987-09-01",
+     "1987-09-02",
+     "1987-09-03",
+     "1987-09-04",
+     "1987-09-05",
+     "1987-09-06",
+     "1987-09-07",
+     "1987-09-08",
+     "1987-09-09",
+     "1987-09-10",
+     "1987-09-11",
+     "1987-09-12",
+     "1987-09-13",
+     "1987-09-14",
+     "1987-09-15",
+     "1987-09-16",
+     "1987-09-17",
+     "1987-09-18",
+     "1987-09-19",
+     "1987-09-20",
+     "1987-09-21",
+     "1987-09-22",
+     "1987-09-23",
+     "1987-09-24",
+     "1987-09-25",
+     "1987-09-26",
+     "1987-09-27",
+     "1987-09-28",
+     "1987-09-29",
+     "1987-09-30",
+     "1987-10-01"
+    ]
+   ],
+   "y_data": [
+    [
+     24000,
+     17000,
+     17000,
+     9000,
+     6000,
+     4800,
+     4800,
+     4200,
+     12000,
+     9000,
+     8200,
+     7700,
+     7800,
+     6900,
+     11000,
+     3100,
+     2900,
+     2800,
+     2600,
+     2500,
+     8000,
+     8200,
+     7900,
+     6500,
+     5800,
+     3200,
+     2700,
+     2400,
+     2200,
+     3300,
+     2800,
+     2500,
+     2100,
+     3300,
+     2900,
+     2400,
+     2200,
+     3600,
+     3200,
+     2700,
+     2500,
+     3500,
+     3100,
+     2600,
+     2500,
+     14000,
+     13500,
+     12000,
+     11000,
+     10500,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10000,
+     9500,
+     9000,
+     8000,
+     7500,
+     7000,
+     10500,
+     9500,
+     7200,
+     6800,
+     6400,
+     6200,
+     11500,
+     10000,
+     9600,
+     7400,
+     7300,
+     6100,
+     11000,
+     8800,
+     8600,
+     8400,
+     7000,
+     6200,
+     3200,
+     3100,
+     2500,
+     2800,
+     4200,
+     4100,
+     3400,
+     3000,
+     3800,
+     3600,
+     2900,
+     2500,
+     4000,
+     3900,
+     3200,
+     2800,
+     3100,
+     3000,
+     2600,
+     2600,
+     4400,
+     13000,
+     6000,
+     6500,
+     10000,
+     12000,
+     8300
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Please tell the salary of each hire date using a line chart, I want to list x-axis in ascending order."
+  ],
+  "irrelevant_tables": [
+   "regions",
+   "departments"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "470": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Openning_year , SUM(Capacity) FROM cinema",
+    "binning": "BIN Openning_year BY YEAR"
+   },
+   "VQL": "Visualize LINE SELECT Openning_year , SUM(Capacity) FROM cinema BIN Openning_year BY YEAR"
+  },
+  "chart": "Line",
+  "hardness": "Easy",
+  "db_id": "cinema",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Openning_year",
+   "y_name": "SUM(Capacity)",
+   "x_data": [
+    [
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2015"
+    ]
+   ],
+   "y_data": [
+    [
+     305,
+     1633,
+     1336,
+     368,
+     330,
+     364
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN Openning_year BY YEAR",
+   "sort": null
+  },
+  "nl_queries": [
+   "What is the sum of capacity of cinemas open for each year? Return a line chart."
+  ],
+  "irrelevant_tables": [
+   "film",
+   "schedule"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "267": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT date_address_from , monthly_rental FROM Student_Addresses ORDER BY monthly_rental DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT date_address_from , monthly_rental FROM Student_Addresses ORDER BY monthly_rental DESC"
+  },
+  "chart": "Line",
+  "hardness": "Easy",
+  "db_id": "behavior_monitoring",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "date_address_from",
+   "y_name": "monthly_rental",
+   "x_data": [
+    [
+     "2018-03-23",
+     "2017-10-31",
+     "2017-07-21",
+     "2017-09-10",
+     "2017-06-19",
+     "2018-01-13",
+     "2017-03-29",
+     "2017-09-23",
+     "2018-03-05",
+     "2017-11-12",
+     "2017-04-28",
+     "2017-04-18",
+     "2017-10-16",
+     "2017-08-12",
+     "2017-06-22",
+     "2018-02-18",
+     "2018-01-12",
+     "2018-02-04",
+     "2017-08-17",
+     "2017-10-09"
+    ]
+   ],
+   "y_data": [
+    [
+     1297.807,
+     1297.3186,
+     1287.5604,
+     1132.742,
+     1113.0996,
+     1067.8383,
+     1036.8462,
+     1032.9782,
+     1032.8717,
+     1007.2597,
+     894.0958,
+     865.2615,
+     826.4319,
+     800.1214,
+     756.6745,
+     747.5312,
+     683.0735,
+     679.2988,
+     644.9306,
+     620.2801
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Return a line chart about the change of  monthly_rental over  date_address_from ."
+  ],
+  "irrelevant_tables": [
+   "Students",
+   "Assessment_Notes"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "303@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT date , COUNT(date) FROM weather WHERE max_temperature_f >= 80 GROUP BY date ORDER BY date DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT date , COUNT(date) FROM weather WHERE max_temperature_f >= 80 GROUP BY date ORDER BY date DESC"
+  },
+  "chart": "Line",
+  "hardness": "Hard",
+  "db_id": "bike_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "date",
+   "y_name": "COUNT(date)",
+   "x_data": [
+    [
+     "2015-07-01",
+     "2015-07-02",
+     "2015-07-03",
+     "2015-07-04",
+     "2015-07-05",
+     "2015-07-06",
+     "2015-07-07",
+     "2015-07-08",
+     "2015-07-09",
+     "2015-07-10",
+     "2015-07-11",
+     "2015-07-12",
+     "2015-07-13",
+     "2015-07-14",
+     "2015-07-15",
+     "2015-07-16",
+     "2015-07-17",
+     "2015-07-18",
+     "2015-07-19",
+     "2015-07-20",
+     "2015-07-21",
+     "2015-07-22",
+     "2015-07-23",
+     "2015-07-24",
+     "2015-07-25",
+     "2015-07-26",
+     "2015-07-27",
+     "2015-07-28",
+     "2015-07-29",
+     "2015-07-30",
+     "2015-07-31"
+    ]
+   ],
+   "y_data": [
+    [
+     91,
+     79,
+     81,
+     80,
+     81,
+     78,
+     78,
+     74,
+     74,
+     73,
+     78,
+     78,
+     80,
+     75,
+     83,
+     85,
+     81,
+     79,
+     89,
+     87,
+     76,
+     77,
+     75,
+     78,
+     75,
+     79,
+     102,
+     94,
+     89,
+     81,
+     78
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY date",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Use a line chart to show the change in maximum temperature among all regions in July 2015, with the x-axis in ascending order."
+  ],
+  "irrelevant_tables": [
+   "status",
+   "station"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1556": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT HIRE_DATE , SALARY FROM employees WHERE first_name LIKE '%D%' OR first_name LIKE '%S%'",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT HIRE_DATE , SALARY FROM employees WHERE first_name LIKE '%D%' OR first_name LIKE '%S%'"
+  },
+  "chart": "Line",
+  "hardness": "Hard",
+  "db_id": "hr_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "HIRE_DATE",
+   "y_name": "SALARY",
+   "x_data": [
+    [
+     "1987-06-17",
+     "1987-09-30",
+     "1987-08-24",
+     "1987-07-01",
+     "1987-08-04",
+     "1987-08-25",
+     "1987-08-07",
+     "1987-08-19",
+     "1987-06-20",
+     "1987-06-26",
+     "1987-08-31",
+     "1987-07-08",
+     "1987-08-09",
+     "1987-08-15",
+     "1987-06-29",
+     "1987-06-28",
+     "1987-08-16",
+     "1987-08-17",
+     "1987-06-30",
+     "1987-08-21",
+     "1987-07-10",
+     "1987-09-28",
+     "1987-08-22",
+     "1987-09-04",
+     "1987-08-29",
+     "1987-06-22",
+     "1987-06-24",
+     "1987-09-09",
+     "1987-09-10",
+     "1987-09-17",
+     "1987-07-24",
+     "1987-07-20",
+     "1987-07-25",
+     "1987-09-05",
+     "1987-09-19",
+     "1987-07-02",
+     "1987-07-29",
+     "1987-07-03",
+     "1987-07-04",
+     "1987-09-08",
+     "1987-07-30",
+     "1987-09-23",
+     "1987-09-24",
+     "1987-07-18",
+     "1987-07-27",
+     "1987-09-16",
+     "1987-07-14",
+     "1987-07-15"
+    ]
+   ],
+   "y_data": [
+    [
+     24000,
+     12000,
+     11500,
+     11000,
+     11000,
+     10000,
+     9500,
+     9500,
+     9000,
+     9000,
+     8800,
+     8200,
+     8000,
+     8000,
+     7800,
+     7700,
+     7500,
+     7000,
+     6900,
+     6800,
+     6500,
+     6500,
+     6400,
+     6200,
+     6100,
+     4800,
+     4200,
+     4200,
+     4100,
+     4000,
+     3600,
+     3300,
+     3200,
+     3200,
+     3200,
+     3100,
+     3100,
+     2900,
+     2800,
+     2800,
+     2600,
+     2600,
+     2600,
+     2500,
+     2500,
+     2500,
+     2400,
+     2200
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "For all employees who have the letters D or S in their first name, visualize a line chart about the change of  salary over  hire_date ."
+  ],
+  "irrelevant_tables": [
+   "job_history",
+   "countries"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "415@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Year , avg(Weight) FROM CARS_DATA GROUP BY YEAR ORDER BY Year DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Year , avg(Weight) FROM CARS_DATA GROUP BY YEAR ORDER BY Year DESC"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "car_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Year",
+   "y_name": "avg(Weight)",
+   "x_data": [
+    [
+     "1982",
+     "1981",
+     "1980",
+     "1979",
+     "1978",
+     "1977",
+     "1976",
+     "1975",
+     "1974",
+     "1973",
+     "1972",
+     "1971",
+     "1970"
+    ]
+   ],
+   "y_data": [
+    [
+     2453.548387096774,
+     2532.1666666666665,
+     2436.655172413793,
+     3055.3448275862074,
+     2861.805555555556,
+     2997.357142857143,
+     3078.7352941176473,
+     3176.8,
+     2877.925925925926,
+     3419.025,
+     3237.714285714286,
+     2960.3448275862074,
+     3441.3142857142852
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Show me a line chart for what is the average weight and year for each year?, and rank x-axis in asc order."
+  ],
+  "irrelevant_tables": [
+   "car_makers",
+   "model_list"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1100@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Creation , SUM(Budget_in_Billions) FROM department GROUP BY Creation ORDER BY Creation ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Creation , SUM(Budget_in_Billions) FROM department GROUP BY Creation ORDER BY Creation ASC"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "department_management",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Creation",
+   "y_name": "SUM(Budget_in_Billions)",
+   "x_data": [
+    [
+     "1789",
+     "1849",
+     "1870",
+     "1889",
+     "1903",
+     "1913",
+     "1947",
+     "1953",
+     "1965",
+     "1966",
+     "1977",
+     "1979",
+     "1989",
+     "2002"
+    ]
+   ],
+   "y_data": [
+    [
+     21.060000000000002,
+     10.7,
+     23.4,
+     77.6,
+     6.2,
+     59.7,
+     439.3,
+     543.2,
+     46.2,
+     58.0,
+     21.5,
+     62.8,
+     73.2,
+     44.6
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Creation",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Can you draw the trend of sum budget in billions over the creation with a line chart, could you show by the x-axis in asc?"
+  ],
+  "irrelevant_tables": [
+   "management",
+   "head"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "273": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT date_address_to , AVG(monthly_rental) FROM Student_Addresses GROUP BY date_address_to ORDER BY monthly_rental DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT date_address_to , AVG(monthly_rental) FROM Student_Addresses GROUP BY date_address_to ORDER BY monthly_rental DESC"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "behavior_monitoring",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "date_address_to",
+   "y_name": "AVG(monthly_rental)",
+   "x_data": [
+    [
+     "2018-02-25 05:21:34",
+     "2018-02-27 04:45:57",
+     "2018-03-02 00:19:57",
+     "2018-03-04 06:05:45",
+     "2018-03-04 06:51:19",
+     "2018-03-04 13:24:28",
+     "2018-03-04 17:04:35",
+     "2018-03-05 21:12:37",
+     "2018-03-06 21:41:20",
+     "2018-03-07 04:29:28",
+     "2018-03-12 02:57:48",
+     "2018-03-12 17:21:24",
+     "2018-03-14 09:12:05",
+     "2018-03-14 17:00:44",
+     "2018-03-15 04:44:58",
+     "2018-03-15 10:37:19",
+     "2018-03-18 03:28:47",
+     "2018-03-20 09:02:48",
+     "2018-03-22 17:56:20",
+     "2018-03-23 09:52:56"
+    ]
+   ],
+   "y_data": [
+    [
+     1297.3186,
+     747.5312,
+     1113.0996,
+     683.0735,
+     1132.742,
+     644.9306,
+     756.6745,
+     1032.9782,
+     800.1214,
+     865.2615,
+     679.2988,
+     1297.807,
+     1036.8462,
+     1007.2597,
+     1032.8717,
+     826.4319,
+     620.2801,
+     1287.5604,
+     1067.8383,
+     894.0958
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY date_address_to",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show me about the change of the average of monthly_rental over  date_address_to , and group by attribute date_address_to in a line chart."
+  ],
+  "irrelevant_tables": [
+   "Ref_Detention_Type",
+   "Students"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "1494@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Season , COUNT(Season) FROM game GROUP BY Season ORDER BY Season ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Season , COUNT(Season) FROM game GROUP BY Season ORDER BY Season ASC"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "game_injury",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Season",
+   "y_name": "COUNT(Season)",
+   "x_data": [
+    [
+     "2007",
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013"
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     3,
+     3,
+     2,
+     2,
+     5,
+     2
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Season",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "List the number of games in each season with a line chart, show by the X-axis in ascending."
+  ],
+  "irrelevant_tables": [
+   "injury_accident",
+   "stadium"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "342": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT date , COUNT(date) FROM weather WHERE mean_sea_level_pressure_inches > 30.3 and zip_code = '94107' GROUP BY date",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT date , COUNT(date) FROM weather WHERE mean_sea_level_pressure_inches BETWEEN 30.3 AND 31 GROUP BY date"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "bike_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "date",
+   "y_name": "COUNT(date)",
+   "x_data": [
+    [
+     2013,
+     2014,
+     2015
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     6,
+     4
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY date",
+   "sort": null
+  },
+  "nl_queries": [
+   "A line chart showing the number of days per year that the mean sea level pressure inches exceeds 30.3 for the area with zip code 94107."
+  ],
+  "irrelevant_tables": [
+   "trip",
+   "status"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "171@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT year , avg(games) FROM home_game where team_id = 'BS1' GROUP BY YEAR ORDER BY year DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT year , avg(games) FROM home_game where team_id = 'BS1' GROUP BY YEAR ORDER BY year DESC"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "baseball_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "year",
+   "y_name": "avg(attendance)",
+   "x_data": [
+    [
+     1875,
+     1874,
+     1873,
+     1872,
+     1871
+    ]
+   ],
+   "y_data": [
+    [
+     12.333333333333334,
+     17.5,
+     10.0,
+     21.0,
+     8.5
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "What is the average number of games played by team BS1 at home games for each year. Plot them as line chart, and could you display year in ASC order?"
+  ],
+  "irrelevant_tables": [
+   "salary",
+   "manager_award_vote"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "416": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Year , avg(Weight) FROM CARS_DATA",
+    "binning": "BIN Year BY YEAR"
+   },
+   "VQL": "Visualize LINE SELECT Year , avg(Weight) FROM CARS_DATA BIN Year BY YEAR"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "car_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Year",
+   "y_name": "avg(Weight)",
+   "x_data": [
+    [
+     "1970",
+     "1971",
+     "1972",
+     "1973",
+     "1974",
+     "1975",
+     "1976",
+     "1977",
+     "1978",
+     "1979",
+     "1980",
+     "1981",
+     "1982"
+    ]
+   ],
+   "y_data": [
+    [
+     3441,
+     2960,
+     3237,
+     3419,
+     2877,
+     3176,
+     3078,
+     2997,
+     2861,
+     3055,
+     2436,
+     2532,
+     2453
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN Year BY YEAR",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show me a line chart of the mean weight change over the year, binning by year"
+  ],
+  "irrelevant_tables": [
+   "car_makers",
+   "countries"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "1795@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT HIRE_DATE , COMMISSION_PCT FROM employees WHERE hire_date < '2002-06-21' ORDER BY HIRE_DATE DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT HIRE_DATE , COMMISSION_PCT FROM employees WHERE hire_date < '2002-06-21' ORDER BY HIRE_DATE DESC"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "hr_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "HIRE_DATE",
+   "y_name": "COMMISSION_PCT",
+   "x_data": [
+    [
+     "1987-10-01",
+     "1987-09-30",
+     "1987-09-29",
+     "1987-09-28",
+     "1987-09-27",
+     "1987-09-26",
+     "1987-09-25",
+     "1987-09-24",
+     "1987-09-23",
+     "1987-09-22",
+     "1987-09-21",
+     "1987-09-20",
+     "1987-09-19",
+     "1987-09-18",
+     "1987-09-17",
+     "1987-09-16",
+     "1987-09-15",
+     "1987-09-14",
+     "1987-09-13",
+     "1987-09-12",
+     "1987-09-11",
+     "1987-09-10",
+     "1987-09-09",
+     "1987-09-08",
+     "1987-09-07",
+     "1987-09-06",
+     "1987-09-05",
+     "1987-09-04",
+     "1987-09-03",
+     "1987-09-02",
+     "1987-09-01",
+     "1987-08-31",
+     "1987-08-30",
+     "1987-08-29",
+     "1987-08-28",
+     "1987-08-27",
+     "1987-08-26",
+     "1987-08-25",
+     "1987-08-24",
+     "1987-08-23",
+     "1987-08-22",
+     "1987-08-21",
+     "1987-08-20",
+     "1987-08-19",
+     "1987-08-18",
+     "1987-08-17",
+     "1987-08-16",
+     "1987-08-15",
+     "1987-08-14",
+     "1987-08-13",
+     "1987-08-12",
+     "1987-08-11",
+     "1987-08-10",
+     "1987-08-09",
+     "1987-08-08",
+     "1987-08-07",
+     "1987-08-06",
+     "1987-08-05",
+     "1987-08-04",
+     "1987-08-03",
+     "1987-08-02",
+     "1987-08-01",
+     "1987-07-31",
+     "1987-07-30",
+     "1987-07-29",
+     "1987-07-28",
+     "1987-07-27",
+     "1987-07-26",
+     "1987-07-25",
+     "1987-07-24",
+     "1987-07-23",
+     "1987-07-22",
+     "1987-07-21",
+     "1987-07-20",
+     "1987-07-19",
+     "1987-07-18",
+     "1987-07-17",
+     "1987-07-16",
+     "1987-07-15",
+     "1987-07-14",
+     "1987-07-13",
+     "1987-07-12",
+     "1987-07-11",
+     "1987-07-10",
+     "1987-07-09",
+     "1987-07-08",
+     "1987-07-07",
+     "1987-07-06",
+     "1987-07-05",
+     "1987-07-04",
+     "1987-07-03",
+     "1987-07-02",
+     "1987-07-01",
+     "1987-06-30",
+     "1987-06-29",
+     "1987-06-28",
+     "1987-06-27",
+     "1987-06-26",
+     "1987-06-25",
+     "1987-06-24",
+     "1987-06-23",
+     "1987-06-22",
+     "1987-06-21",
+     "1987-06-20",
+     "1987-06-19",
+     "1987-06-18",
+     "1987-06-17"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.1,
+     0.15,
+     0.2,
+     0.2,
+     0.25,
+     0.3,
+     0.1,
+     0.15,
+     0.15,
+     0.2,
+     0.2,
+     0.25,
+     0.1,
+     0.1,
+     0.1,
+     0.1,
+     0.15,
+     0.25,
+     0.25,
+     0.3,
+     0.3,
+     0.35,
+     0.35,
+     0.35,
+     0.15,
+     0.2,
+     0.2,
+     0.25,
+     0.25,
+     0.3,
+     0.2,
+     0.3,
+     0.3,
+     0.3,
+     0.4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "For those employees who was hired before 2002-06-21, draw a line chart about the change of commission_pct over hire_date , could you list by the X in ascending?"
+  ],
+  "irrelevant_tables": [
+   "departments",
+   "countries"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1356@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Start_from , COUNT(Start_from) FROM hiring  ORDER BY Start_from ASC",
+    "binning": "BIN Start_from BY YEAR"
+   },
+   "VQL": "Visualize LINE SELECT Start_from , COUNT(Start_from) FROM hiring  ORDER BY Start_from ASC BIN Start_from BY YEAR"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "employee_hire_evaluation",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Start_from",
+   "y_name": "COUNT(Start_from)",
+   "x_data": [
+    [
+     "2003",
+     "2004",
+     "2005",
+     "2006",
+     "2007",
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN Start_from BY YEAR",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Visualize a line chart about the change of the amount of Start_from over Start_from bin start_from by year, and display in asc by the X."
+  ],
+  "irrelevant_tables": [
+   "employee",
+   "evaluation"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "2014": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Date_Payment_Made , SUM(Amount_Payment) FROM Payments GROUP BY Date_Payment_Made ORDER BY Date_Payment_Made ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Date_Payment_Made , SUM(Amount_Payment) FROM Payments GROUP BY Date_Payment_Made ORDER BY Date_Payment_Made ASC"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "insurance_policies",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Date_Payment_Made",
+   "y_name": "SUM(Amount_Payment)",
+   "x_data": [
+    [
+     "2017-05-03",
+     "2017-05-04",
+     "2017-05-28",
+     "2017-06-24",
+     "2017-07-31",
+     "2017-08-06",
+     "2017-10-07",
+     "2017-12-16",
+     "2018-01-10",
+     "2018-01-19",
+     "2018-01-28",
+     "2018-02-16",
+     "2018-02-18",
+     "2018-02-24"
+    ]
+   ],
+   "y_data": [
+    [
+     172309,
+     123255,
+     604267,
+     456098,
+     423154,
+     38324,
+     71246,
+     459407,
+     407235,
+     177130,
+     319142,
+     241730,
+     235893,
+     7343
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY Date_Payment_Made",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Show the trend about the total amount of each payment about the payment day, line chart. Note that, you should order the payment day in ascending order."
+  ],
+  "irrelevant_tables": [
+   "Claims",
+   "Customers"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "87@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT booking_end_date , COUNT(booking_end_date) FROM Apartment_Bookings GROUP BY booking_end_date ORDER BY booking_end_date DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT booking_end_date , COUNT(booking_end_date) FROM Apartment_Bookings GROUP BY booking_end_date ORDER BY booking_end_date DESC"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "apartment_rentals",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "booking_end_date",
+   "y_name": "COUNT(booking_end_date)",
+   "x_data": [
+    [
+     "2018-03-20",
+     "2018-02-25",
+     "2018-02-19",
+     "2018-02-06",
+     "2017-11-29",
+     "2017-11-13",
+     "2017-11-12",
+     "2017-10-25",
+     "2017-10-07",
+     "2017-10-06",
+     "2017-10-03",
+     "2017-09-30",
+     "2017-09-29",
+     "2017-09-28"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "GROUP BY booking_end_date",
+   "sort": {
+    "channel": "x",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Show the number of apartment bookings in each day and group by booking end date with a line chart, sort by the booking_end_date in descending."
+  ],
+  "irrelevant_tables": [
+   "Apartment_Facilities",
+   "Guests"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "field"
+   }
+  ]
+ },
+ "1495@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Season , COUNT(Season) FROM game  ORDER BY Season ASC",
+    "binning": "BIN Season BY YEAR"
+   },
+   "VQL": "Visualize LINE SELECT Season , COUNT(Season) FROM game  ORDER BY Season ASC BIN Season BY YEAR"
+  },
+  "chart": "Line",
+  "hardness": "Medium",
+  "db_id": "game_injury",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Season",
+   "y_name": "COUNT(Season)",
+   "x_data": [
+    [
+     "2007",
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013"
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     3,
+     3,
+     2,
+     2,
+     5,
+     2
+    ]
+   ],
+   "classify": [],
+   "describe": "BIN Season BY YEAR",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Plot season by how many season as a line chart, and could you sort by the x-axis in ascending?"
+  ],
+  "irrelevant_tables": [
+   "stadium",
+   "injury_accident"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "4002": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT city_code, count(*), Sex FROM Student GROUP BY city_code, Sex",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT city_code, count(*), Sex FROM Student GROUP BY city_code, Sex"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Easy",
+  "db_id": "activity_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "city_code",
+   "y_name": "count(stuid)",
+   "x_data": [
+    [
+     "ATL",
+     "BAL",
+     "BOS",
+     "CHI",
+     "DAL",
+     "DET",
+     "HKG",
+     "HOU",
+     "LON",
+     "LOS",
+     "NAR",
+     "NYC",
+     "PEK",
+     "PHL",
+     "PIT",
+     "ROC",
+     "WAS",
+     "YYZ",
+     "SFO"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     2,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     1,
+     2,
+     3,
+     1,
+     1,
+     2,
+     0
+    ]
+   ],
+   "classify": [
+    "F",
+    "M"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Use a stacked bar chart to display the number of students from different cities and genders."
+  ],
+  "irrelevant_tables": [
+   "Activity",
+   "Faculty"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "stacked_bar": true
+   }
+  ]
+ },
+ "224": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date_address_from , SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC",
+    "binning": "BIN date_address_from BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT date_address_from , SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC BIN date_address_from BY WEEKDAY"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Extra Hard",
+  "db_id": "behavior_monitoring",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_address_from",
+   "y_name": "SUM(monthly_rental)",
+   "x_data": [
+    [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thur",
+     "Fri",
+     "Sat",
+     "Sun"
+    ]
+   ],
+   "y_data": [
+    [
+     1032.8717,
+     1297.3186,
+     1036.8462,
+     644.9306,
+     1297.807,
+     1032.9782,
+     1007.2597
+    ],
+    [
+     2559.8116,
+     865.2615,
+     0,
+     756.6745,
+     2864.7297,
+     1867.9597,
+     2559.572
+    ]
+   ],
+   "classify": [
+    "apartment",
+    "house"
+   ],
+   "describe": "GROUP BY other_details, BIN date_address_from BY WEEKDAY",
+   "sort": null
+  },
+  "nl_queries": [
+   "Give me the comparison about the sum of monthly_rental over the  date_address_from , and group by attribute other_details and bin date_address_from by weekday by a bar chart."
+  ],
+  "irrelevant_tables": [
+   "Assessment_Notes",
+   "Ref_Incident_Type"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ],
+    "stacked_bar": false
+   }
+  ]
+ },
+ "194": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date_address_to , SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC",
+    "binning": "BIN date_address_to BY MONTH"
+   },
+   "VQL": "Visualize BAR SELECT date_address_to , SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC BIN date_address_to BY MONTH"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Extra Hard",
+  "db_id": "behavior_monitoring",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_address_to",
+   "y_name": "SUM(monthly_rental)",
+   "x_data": [
+    [
+     "Feb",
+     "Mar"
+    ]
+   ],
+   "y_data": [
+    [
+     1297.3186,
+     6052.69338
+    ],
+    [
+     747.5312,
+     10726.4778
+    ]
+   ],
+   "classify": [
+    "apartment",
+    "house"
+   ],
+   "describe": "GROUP BY other_details, BIN date_address_to BY MONTH",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show me about the distribution of date_address_to and the sum of monthly_rental, and group by attribute other_details and bin date_address_to by month in a bar chart."
+  ],
+  "irrelevant_tables": [
+   "Ref_Incident_Type",
+   "Ref_Detention_Type"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ],
+    "stacked_bar": false
+   }
+  ]
+ },
+ "195": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date_address_to , AVG(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC",
+    "binning": "BIN date_address_to BY MONTH"
+   },
+   "VQL": "Visualize BAR SELECT date_address_to , AVG(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC BIN date_address_to BY MONTH"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Extra Hard",
+  "db_id": "behavior_monitoring",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_address_to",
+   "y_name": "AVG(monthly_rental)",
+   "x_data": [
+    [
+     "Feb",
+     "Mar"
+    ]
+   ],
+   "y_data": [
+    [
+     1297.3186,
+     1008.78223
+    ],
+    [
+     747.5312,
+     893.87315
+    ]
+   ],
+   "classify": [
+    "apartment",
+    "house"
+   ],
+   "describe": "GROUP BY other_details, BIN date_address_to BY MONTH",
+   "sort": null
+  },
+  "nl_queries": [
+   "Give me the comparison about the average of monthly_rental over the  date_address_to , and group by attribute other_details and bin date_address_to by month by a bar chart."
+  ],
+  "irrelevant_tables": [
+   "Behavior_Incident",
+   "Ref_Detention_Type"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ],
+    "stacked_bar": false
+   }
+  ]
+ },
+ "211": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date_address_to , AVG(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC",
+    "binning": "BIN date_address_to BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT date_address_to , AVG(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC BIN date_address_to BY WEEKDAY"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Extra Hard",
+  "db_id": "behavior_monitoring",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_address_to",
+   "y_name": "AVG(monthly_rental)",
+   "x_data": [
+    [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thur",
+     "Fri",
+     "Sat",
+     "Sun"
+    ]
+   ],
+   "y_data": [
+    [
+     1165.3926,
+     0,
+     1022.05295,
+     1032.8717,
+     0,
+     0,
+     971.1246
+    ],
+    [
+     679.2988,
+     945.071,
+     865.2615,
+     947.1351,
+     1003.5977,
+     0,
+     798.1925
+    ]
+   ],
+   "classify": [
+    "apartment",
+    "house"
+   ],
+   "describe": "GROUP BY other_details, BIN date_address_to BY WEEKDAY",
+   "sort": null
+  },
+  "nl_queries": [
+   "Find  date_address_to and the average of monthly_rental , and group by attribute other_details and bin date_address_to by weekday, and visualize them by a bar chart."
+  ],
+  "irrelevant_tables": [
+   "Ref_Address_Types",
+   "Students"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ],
+    "stacked_bar": false
+   }
+  ]
+ },
+ "210": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date_address_to , SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC",
+    "binning": "BIN date_address_to BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT date_address_to , SUM(monthly_rental) FROM Student_Addresses GROUP BY other_details ORDER BY monthly_rental DESC BIN date_address_to BY WEEKDAY"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Extra Hard",
+  "db_id": "behavior_monitoring",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_address_to",
+   "y_name": "SUM(monthly_rental)",
+   "x_data": [
+    [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thur",
+     "Fri",
+     "Sat",
+     "Sun"
+    ]
+   ],
+   "y_data": [
+    [
+     2330.7852,
+     0,
+     2044.1059,
+     1032.8717,
+     0,
+     0,
+     1942.2492
+    ],
+    [
+     679.2988,
+     2835.213,
+     865.2615,
+     1894.2702,
+     2007.1954,
+     0,
+     3192.7701
+    ]
+   ],
+   "classify": [
+    "apartment",
+    "house"
+   ],
+   "describe": "GROUP BY other_details, BIN date_address_to BY WEEKDAY",
+   "sort": null
+  },
+  "nl_queries": [
+   "Find  date_address_to and the sum of monthly_rental , and group by attribute other_details and bin date_address_to by weekday, and visualize them by a bar chart."
+  ],
+  "irrelevant_tables": [
+   "Ref_Detention_Type",
+   "Students"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ],
+    "stacked_bar": false
+   }
+  ]
+ },
+ "927@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date_account_opened , COUNT(date_account_opened) FROM Accounts GROUP BY other_account_details ORDER BY COUNT(date_account_opened) ASC",
+    "binning": "BIN date_account_opened BY WEEKDAY"
+   },
+   "VQL": "Visualize BAR SELECT date_account_opened , COUNT(date_account_opened) FROM Accounts GROUP BY other_account_details ORDER BY COUNT(date_account_opened) ASC BIN date_account_opened BY WEEKDAY"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Extra Hard",
+  "db_id": "customers_and_invoices",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_account_opened",
+   "y_name": "COUNT(date_account_opened)",
+   "x_data": [
+    [
+     "Thur",
+     "Wed",
+     "Sat",
+     "Sun",
+     "Tue",
+     "Fri",
+     "Mon"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     1,
+     2,
+     0,
+     0,
+     3,
+     2
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     2,
+     0,
+     3
+    ]
+   ],
+   "classify": [
+    "Regular",
+    "VIP"
+   ],
+   "describe": "GROUP BY other_account_details, BIN date_account_opened BY WEEKDAY",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "How many accounts are opened in each day? Bin the account open day by weekday and group by other account details in a stacked bar chart, and rank by the y axis in ascending."
+  ],
+  "irrelevant_tables": [
+   "Invoices",
+   "Invoice_Line_Items"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ],
+    "sort_by": "axis",
+    "stacked_bar": true
+   }
+  ]
+ },
+ "189": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT date_address_to , COUNT(date_address_to) FROM Student_Addresses GROUP BY other_details",
+    "binning": "BIN date_address_to BY MONTH"
+   },
+   "VQL": "Visualize BAR SELECT date_address_to , COUNT(date_address_to) FROM Student_Addresses GROUP BY other_details BIN date_address_to BY MONTH"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Extra Hard",
+  "db_id": "behavior_monitoring",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "date_address_to",
+   "y_name": "COUNT(date_address_to)",
+   "x_data": [
+    [
+     "Feb",
+     "Mar"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     12
+    ]
+   ],
+   "classify": [
+    "apartment",
+    "house"
+   ],
+   "describe": "GROUP BY other_details, BIN date_address_to BY MONTH",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show me about the distribution of date_address_to and the amount of date_address_to, and group by attribute other_details and bin date_address_to by month in a bar chart."
+  ],
+  "irrelevant_tables": [
+   "Teachers",
+   "Ref_Address_Types"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ],
+    "stacked_bar": false
+   }
+  ]
+ },
+ "1488@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Home_team , COUNT(Home_team) FROM game GROUP BY Away_team ,  Home_team ORDER BY Home_team DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Home_team , COUNT(Home_team) FROM game GROUP BY Away_team ,  Home_team ORDER BY Home_team DESC"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Hard",
+  "db_id": "game_injury",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Home_team",
+   "y_name": "COUNT(Home_team)",
+   "x_data": [
+    [
+     "Quruvchi",
+     "Pakhtakor",
+     "Bunyodkor"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     7,
+     0
+    ],
+    [
+     1,
+     0,
+     9
+    ],
+    [
+     0,
+     3,
+     0
+    ]
+   ],
+   "classify": [
+    "Bunyodkor",
+    "Pakhtakor",
+    "Quruvchi"
+   ],
+   "describe": "GROUP BY Away_team, GROUP BY Home_team",
+   "sort": {
+    "channel": "x",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "List the number of games for each home team and group by away team in a stacked bar chart The x-axis is home team, and I want to list x-axis in descending order."
+  ],
+  "irrelevant_tables": [
+   "stadium",
+   "injury_accident"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ],
+    "sort_by": "axis",
+    "stacked_bar": true
+   }
+  ]
+ },
+ "2756@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Type , COUNT(Type) FROM ship GROUP BY Nationality ,  Type ORDER BY Type DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Type , COUNT(Type) FROM ship GROUP BY Nationality ,  Type ORDER BY Type DESC"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Hard",
+  "db_id": "ship_mission",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Type",
+   "y_name": "COUNT(Type)",
+   "x_data": [
+    [
+     "Cargo ship",
+     "Battle ship"
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "classify": [
+    "United Kingdom",
+    "United States"
+   ],
+   "describe": "GROUP BY Nationality, GROUP BY Type",
+   "sort": {
+    "channel": "x",
+    "order": "descending"
+   }
+  },
+  "nl_queries": [
+   "Stack bar chart of the number of type vs Nationality based on type, and list x-axis in descending order."
+  ],
+  "irrelevant_tables": [
+   "mission"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis",
+    "stacked_bar": true
+   }
+  ]
+ },
+ "2750": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Class , COUNT(Class) FROM captain GROUP BY Rank ,  Class",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Class , COUNT(Class) FROM captain GROUP BY Rank ,  Class"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Hard",
+  "db_id": "ship_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Class",
+   "y_name": "COUNT(Class)",
+   "x_data": [
+    [
+     "Armed schooner",
+     "Cutter",
+     "Frigate",
+     "Sloop-of-war",
+     "Third-rate ship of the line"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     2
+    ]
+   ],
+   "classify": [
+    "Commander, junior captain",
+    "Lieutenant",
+    "Midshipman"
+   ],
+   "describe": "GROUP BY Rank, GROUP BY Class",
+   "sort": null
+  },
+  "nl_queries": [
+   "What is the total number of captains in each rank and class? Let class as X-axis, and categorize by rank with a stacked bar chart."
+  ],
+  "irrelevant_tables": [
+   "Ship"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ],
+    "stacked_bar": true
+   }
+  ]
+ },
+ "1487@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Away_team , COUNT(Away_team) FROM game GROUP BY Home_team ,  Away_team ORDER BY COUNT(Away_team) ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Away_team , COUNT(Away_team) FROM game GROUP BY Home_team ,  Away_team ORDER BY COUNT(Away_team) ASC"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Hard",
+  "db_id": "game_injury",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Away_team",
+   "y_name": "COUNT(Away_team)",
+   "x_data": [
+    [
+     "Quruvchi",
+     "Bunyodkor",
+     "Pakhtakor"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     9
+    ],
+    [
+     3,
+     7,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "classify": [
+    "Bunyodkor",
+    "Pakhtakor",
+    "Quruvchi"
+   ],
+   "describe": "GROUP BY Home_team, GROUP BY Away_team",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Stacked bar chart of how many away team for with each Home_team in each away team, rank from low to high by the y-axis."
+  ],
+  "irrelevant_tables": [
+   "stadium",
+   "injury_accident"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "y"
+    ],
+    "sort_by": "axis",
+    "stacked_bar": true
+   }
+  ]
+ },
+ "11@y_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Rank , count(*) FROM Faculty GROUP BY Sex ,  Rank ORDER BY count(*) ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Rank , count(*) FROM Faculty GROUP BY Sex ,  Rank ORDER BY count(*) ASC"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Hard",
+  "db_id": "activity_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Rank",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "AssocProf",
+     "AsstProf",
+     "Instructor",
+     "Professor"
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     3,
+     3,
+     0
+    ],
+    [
+     7,
+     12,
+     5,
+     27
+    ]
+   ],
+   "classify": [
+    "F",
+    "M"
+   ],
+   "describe": "GROUP BY Sex, GROUP BY Rank",
+   "sort": {
+    "channel": "y",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "How many faculty members do we have for each rank and gender? Plot them as bar chart, I want to sort y axis in asc order."
+  ],
+  "irrelevant_tables": [
+   "Participates_in",
+   "Faculty_Participates_in"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "sort_by": "axis",
+    "stacked_bar": true
+   }
+  ]
+ },
+ "4017": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT City, count(*), Status FROM buildings WHERE Height >= 100 GROUP BY City, Status",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT City, count(*), Status FROM buildings WHERE Height >= 100 GROUP BY City, Status"
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Medium",
+  "db_id": "company_office",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "City",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "Mexico City",
+     "Monterrey"
+    ]
+   ],
+   "y_data": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "classify": [
+    "on-hold",
+    "proposed",
+    "under construction"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Display the count of buildings that are equal to or taller than 100 meters in Mexico City and Monterrey. Represent the distribution of these buildings across different statuses using a stacked bar chart."
+  ],
+  "irrelevant_tables": [
+   "Companies",
+   "Office_locations"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [],
+    "stacked_bar": true
+   }
+  ]
+ },
+ "4030": {
+  "vis_query": {
+   "vis_part": "Visualize BAR",
+   "data_part": {
+    "sql_part": "SELECT Year, count(*), Grape from wine where price > 100 group by Year, Grape ",
+    "binning": ""
+   },
+   "VQL": "Visualize BAR SELECT Year, count(*), Grape from wine where price > 100 group by Year, Grape "
+  },
+  "chart": "Stacked Bar",
+  "hardness": "Medium",
+  "db_id": "wine_1",
+  "vis_obj": {
+   "chart": "bar",
+   "x_name": "Year",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     2006,
+     2007,
+     2008
+    ]
+   ],
+   "y_data": [
+    [
+     4,
+     11,
+     2
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   "classify": [
+    "Cabernet Sauvingnon",
+    "Grenache",
+    "Syrah"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Stacked bar shows the distribution of wines with price over 100 in different years colored by grape."
+  ],
+  "irrelevant_tables": [
+   "appellations",
+   "grapes"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ],
+    "stacked_bar": true
+   }
+  ]
+ },
+ "400": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT Consider_rate , Oppose_rate FROM candidate",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT Consider_rate , Oppose_rate FROM candidate"
+  },
+  "chart": "Scatter",
+  "hardness": "Easy",
+  "db_id": "candidate_poll",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Consider_rate",
+   "y_name": "Oppose_rate",
+   "x_data": [
+    [
+     0.3,
+     0.2,
+     0.27,
+     0.34,
+     0.3,
+     0.42
+    ]
+   ],
+   "y_data": [
+    [
+     0.43,
+     0.45,
+     0.43,
+     0.44,
+     0.32,
+     0.32
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "A scatter showing the correlation between consider and oppose rates for each candidate."
+  ],
+  "irrelevant_tables": [
+   "people"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "622": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT max(capacity) , avg(capacity) FROM classroom GROUP BY building",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT max(capacity) , avg(capacity) FROM classroom GROUP BY building"
+  },
+  "chart": "Scatter",
+  "hardness": "Easy",
+  "db_id": "college_2",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "max(capacity)",
+   "y_name": "avg(capacity)",
+   "x_data": [
+    [
+     47,
+     12,
+     11,
+     18,
+     27,
+     59,
+     65,
+     34,
+     51,
+     10,
+     30,
+     92,
+     97,
+     28,
+     12,
+     60,
+     109,
+     113,
+     115,
+     120
+    ]
+   ],
+   "y_data": [
+    [
+     36.5,
+     12,
+     10.5,
+     18,
+     27,
+     59,
+     37.5,
+     34,
+     51,
+     10,
+     26,
+     92,
+     97,
+     28,
+     11,
+     60,
+     49.33333333333334,
+     113,
+     93,
+     76
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Find the relationship between average and maximum capacity among rooms in each building with a scatter chart."
+  ],
+  "irrelevant_tables": [
+   "section",
+   "time_slot"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "354": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT Snatch , Total FROM body_builder",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT Snatch , Total FROM body_builder"
+  },
+  "chart": "Scatter",
+  "hardness": "Easy",
+  "db_id": "body_builder",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Snatch",
+   "y_name": "Total",
+   "x_data": [
+    [
+     142.5,
+     137.5,
+     140,
+     137.5,
+     130
+    ]
+   ],
+   "y_data": [
+    [
+     317.5,
+     315,
+     315,
+     312.5,
+     292.5
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Draw a scatter chart about the correlation between  Snatch and  Total ."
+  ],
+  "irrelevant_tables": [
+   "people"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "62": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT Age , count(*) FROM Student GROUP BY age",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT Age , count(*) FROM Student GROUP BY age"
+  },
+  "chart": "Scatter",
+  "hardness": "Easy",
+  "db_id": "allergy_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Age",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     26,
+     27
+    ]
+   ],
+   "y_data": [
+    [
+     1,
+     4,
+     10,
+     4,
+     8,
+     2,
+     2,
+     2,
+     1
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Return a scatter on how old is each student and how many students are each age?"
+  ],
+  "irrelevant_tables": [
+   "Allergy_Type",
+   "Has_Allergy"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "1465": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT avg(age) , min(age) FROM Student GROUP BY major",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT avg(age) , min(age) FROM Student GROUP BY major"
+  },
+  "chart": "Scatter",
+  "hardness": "Easy",
+  "db_id": "game_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(age)",
+   "y_name": "min(age)",
+   "x_data": [
+    [
+     22,
+     17,
+     19.33333333333333,
+     17.5,
+     19.8,
+     19.666666666666668
+    ]
+   ],
+   "y_data": [
+    [
+     18,
+     17,
+     18,
+     17,
+     18,
+     16
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the relationship between average age and minimum age for different major in a scatter chart."
+  ],
+  "irrelevant_tables": [
+   "Plays_Games",
+   "SportsInfo"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2874": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT Grade , count(*) FROM list GROUP BY grade",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT Grade , count(*) FROM list GROUP BY grade"
+  },
+  "chart": "Scatter",
+  "hardness": "Easy",
+  "db_id": "student_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Grade",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   ],
+   "y_data": [
+    [
+     16,
+     12,
+     3,
+     6,
+     12,
+     8,
+     3
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Scatter plot to show grade on x axis and the total number on y axis."
+  ],
+  "irrelevant_tables": [
+   "teachers"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y"
+    ]
+   }
+  ]
+ },
+ "1398": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT Low_Estimate , High_Estimate FROM film_market_estimation",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT Low_Estimate , High_Estimate FROM film_market_estimation"
+  },
+  "chart": "Scatter",
+  "hardness": "Easy",
+  "db_id": "film_rank",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Low_Estimate",
+   "y_name": "High_Estimate",
+   "x_data": [
+    [
+     80000,
+     8000,
+     3000,
+     960,
+     913,
+     300,
+     53,
+     39,
+     16
+    ]
+   ],
+   "y_data": [
+    [
+     80400,
+     8000,
+     80400,
+     960,
+     913,
+     1000,
+     53,
+     39,
+     16
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Draw a scatter chart for what are the low and high estimates of film markets?"
+  ],
+  "irrelevant_tables": [],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "674": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT Credits , DNO FROM COURSE ORDER BY Credits",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT Credits , DNO FROM COURSE ORDER BY Credits"
+  },
+  "chart": "Scatter",
+  "hardness": "Easy",
+  "db_id": "college_3",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Credits",
+   "y_name": "DNO",
+   "x_data": [
+    [
+     1,
+     1,
+     1,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   ],
+   "y_data": [
+    [
+     600,
+     600,
+     600,
+     50,
+     550,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     600,
+     550,
+     550,
+     550,
+     550,
+     550,
+     550,
+     550,
+     550,
+     550,
+     550,
+     550,
+     550,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     520,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     50,
+     550,
+     550,
+     550,
+     550,
+     550,
+     550,
+     550,
+     550,
+     520,
+     520,
+     520,
+     50
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show me about the correlation between  Credits and  DNO  in a scatter chart."
+  ],
+  "irrelevant_tables": [
+   "Gradeconversion",
+   "Faculty"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2548": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT avg(pet_age) , max(pet_age) FROM pets GROUP BY pettype",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT avg(pet_age) , max(pet_age) FROM pets GROUP BY pettype"
+  },
+  "chart": "Scatter",
+  "hardness": "Easy",
+  "db_id": "pets_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(pet_age)",
+   "y_name": "max(pet_age)",
+   "x_data": [
+    [
+     3,
+     1.5
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     2
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Find the relationship between the average and maximum age for each type of pet using a scatter plot."
+  ],
+  "irrelevant_tables": [
+   "Has_Pet",
+   "Student"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "432": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT max(Accelerate) , Cylinders FROM CARS_DATA",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT max(Accelerate) , Cylinders FROM CARS_DATA"
+  },
+  "chart": "Scatter",
+  "hardness": "Easy",
+  "db_id": "car_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "max(Accelerate)",
+   "y_name": "Cylinders",
+   "x_data": [
+    [
+     13.5,
+     24.8,
+     20.1,
+     21,
+     22.2
+    ]
+   ],
+   "y_data": [
+    [
+     3,
+     4,
+     5,
+     6,
+     8
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "plot scatter on what is the maximum accelerate for different number of cylinders?"
+  ],
+  "irrelevant_tables": [
+   "car_names",
+   "continents"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "1574": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT SALARY , COMMISSION_PCT FROM employees WHERE first_name LIKE '%D%' OR first_name LIKE '%S%'",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT SALARY , COMMISSION_PCT FROM employees WHERE first_name LIKE '%D%' OR first_name LIKE '%S%'"
+  },
+  "chart": "Scatter",
+  "hardness": "Hard",
+  "db_id": "hr_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "SALARY",
+   "y_name": "COMMISSION_PCT",
+   "x_data": [
+    [
+     24000,
+     12000,
+     11500,
+     11000,
+     11000,
+     10000,
+     9500,
+     9500,
+     9000,
+     9000,
+     8800,
+     8200,
+     8000,
+     8000,
+     7800,
+     7700,
+     7500,
+     7000,
+     6900,
+     6800,
+     6500,
+     6500,
+     6400,
+     6200,
+     6100,
+     4800,
+     4200,
+     4200,
+     4100,
+     4000,
+     3600,
+     3300,
+     3200,
+     3200,
+     3200,
+     3100,
+     3100,
+     2900,
+     2800,
+     2800,
+     2600,
+     2600,
+     2600,
+     2500,
+     2500,
+     2500,
+     2400,
+     2200
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0.25,
+     0,
+     0.3,
+     0.2,
+     0.25,
+     0.15,
+     0,
+     0,
+     0.25,
+     0,
+     0.2,
+     0.3,
+     0,
+     0,
+     0.3,
+     0.25,
+     0,
+     0.1,
+     0,
+     0,
+     0.1,
+     0.1,
+     0.1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "For all employees who have the letters D or S in their first name, show me about the correlation between  salary and  commission_pct  in a scatter chart."
+  ],
+  "irrelevant_tables": [
+   "job_history",
+   "locations"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "3270": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT sum(Population) , avg(LifeExpectancy) FROM country GROUP BY Continent HAVING avg(LifeExpectancy) < 72",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT sum(Population) , avg(LifeExpectancy) FROM country GROUP BY Continent HAVING avg(LifeExpectancy) < 72"
+  },
+  "chart": "Scatter",
+  "hardness": "Medium",
+  "db_id": "world_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "sum(Population)",
+   "y_name": "avg(LifeExpectancy)",
+   "x_data": [
+    [
+     784475000,
+     3705025700,
+     30401150,
+     345780000
+    ]
+   ],
+   "y_data": [
+    [
+     52.57192982456139,
+     67.44117647058825,
+     69.715,
+     70.94615384615386
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "For each continent where the average life expectancy is shorter than 72, shows the correlation between average life expectancy and total population with a scatter plot."
+  ],
+  "irrelevant_tables": [
+   "sqlite_sequence",
+   "countrylanguage"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2633": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT count(*) , sum(enrollment) FROM institution GROUP BY TYPE",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT count(*) , sum(enrollment) FROM institution GROUP BY TYPE"
+  },
+  "chart": "Scatter",
+  "hardness": "Medium",
+  "db_id": "protein_institute",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "count(*)",
+   "y_name": "sum(enrollment)",
+   "x_data": [
+    [
+     7,
+     3,
+     1
+    ]
+   ],
+   "y_data": [
+    [
+     7868,
+     5267,
+     1000
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the relationship between the number of institutions and total enrollment for each type with a scatter plot."
+  ],
+  "irrelevant_tables": [
+   "protein",
+   "building"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "2708": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT count(*) , sum(enrollment) FROM school GROUP BY county",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT count(*) , sum(enrollment) FROM school GROUP BY county"
+  },
+  "chart": "Scatter",
+  "hardness": "Medium",
+  "db_id": "school_finance",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "count(*)",
+   "y_name": "sum(enrollment)",
+   "x_data": [
+    [
+     1,
+     1,
+     3,
+     2,
+     1
+    ]
+   ],
+   "y_data": [
+    [
+     601,
+     852,
+     1098,
+     984,
+     620
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the relationship between the number of schools in each county and total enrollment in each county by a scatter plot."
+  ],
+  "irrelevant_tables": [
+   "budget",
+   "endowment"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "4009": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT Horsepower, Accelerate FROM cars_data where Edispl > 200",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT Horsepower, Accelerate FROM cars_data where Edispl > 200"
+  },
+  "chart": "Scatter",
+  "hardness": "Medium",
+  "db_id": "car_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Horsepower",
+   "y_name": "Accelerate",
+   "x_data": [
+    [
+     130,
+     165,
+     150,
+     150,
+     140,
+     198,
+     220,
+     215,
+     225,
+     190,
+     165,
+     153,
+     175,
+     175,
+     170,
+     160,
+     140,
+     150,
+     225,
+     215,
+     200,
+     210,
+     193,
+     100,
+     105,
+     100,
+     88,
+     100,
+     165,
+     175,
+     153,
+     150,
+     180,
+     170,
+     175,
+     110,
+     100,
+     88,
+     165,
+     175,
+     150,
+     153,
+     150,
+     208,
+     155,
+     160,
+     190,
+     150,
+     130,
+     140,
+     150,
+     175,
+     150,
+     145,
+     137,
+     150,
+     198,
+     150,
+     158,
+     150,
+     215,
+     225,
+     175,
+     105,
+     100,
+     100,
+     88,
+     150,
+     167,
+     170,
+     180,
+     100,
+     145,
+     230,
+     150,
+     180,
+     100,
+     100,
+     100,
+     110,
+     105,
+     140,
+     150,
+     150,
+     140,
+     150,
+     95,
+     105,
+     72,
+     72,
+     170,
+     145,
+     150,
+     148,
+     110,
+     105,
+     110,
+     95,
+     110,
+     110,
+     129,
+     100,
+     90,
+     140,
+     150,
+     120,
+     152,
+     100,
+     105,
+     90,
+     100,
+     78,
+     110,
+     95,
+     150,
+     180,
+     145,
+     130,
+     150,
+     145,
+     110,
+     145,
+     130,
+     110,
+     105,
+     100,
+     98,
+     180,
+     170,
+     190,
+     149,
+     110,
+     140,
+     139,
+     105,
+     100,
+     90,
+     105,
+     110,
+     120,
+     145,
+     165,
+     139,
+     140,
+     115,
+     90,
+     110,
+     130,
+     129,
+     138,
+     135,
+     155,
+     142,
+     125,
+     150,
+     125,
+     90,
+     90,
+     110,
+     105,
+     85,
+     85,
+     112
+    ]
+   ],
+   "y_data": [
+    [
+     12.0,
+     11.5,
+     11.0,
+     12.0,
+     10.5,
+     10.0,
+     9.0,
+     8.5,
+     10.0,
+     8.5,
+     11.5,
+     11.0,
+     10.5,
+     11.0,
+     10.0,
+     8.0,
+     8.0,
+     9.5,
+     10.0,
+     14.0,
+     15.0,
+     13.5,
+     18.5,
+     13.0,
+     15.5,
+     15.5,
+     15.5,
+     15.5,
+     12.0,
+     11.5,
+     13.5,
+     13.0,
+     11.5,
+     12.0,
+     12.0,
+     13.5,
+     15.0,
+     14.5,
+     12.0,
+     12.0,
+     13.5,
+     13.0,
+     11.5,
+     11.0,
+     13.5,
+     13.5,
+     12.5,
+     12.5,
+     14.0,
+     16.0,
+     14.0,
+     13.0,
+     11.5,
+     13.0,
+     14.5,
+     12.5,
+     11.5,
+     12.0,
+     13.0,
+     14.5,
+     11.0,
+     11.0,
+     11.0,
+     16.5,
+     18.0,
+     16.0,
+     16.5,
+     14.0,
+     12.5,
+     13.0,
+     12.5,
+     15.0,
+     13.0,
+     9.5,
+     11.0,
+     11.0,
+     16.0,
+     17.0,
+     17.0,
+     18.0,
+     16.5,
+     14.0,
+     14.5,
+     13.5,
+     16.0,
+     15.5,
+     16.0,
+     16.0,
+     21.0,
+     19.5,
+     11.5,
+     14.0,
+     14.5,
+     13.5,
+     21.0,
+     18.5,
+     19.0,
+     19.0,
+     15.0,
+     13.5,
+     12.0,
+     16.0,
+     17.0,
+     13.0,
+     13.0,
+     13.9,
+     12.8,
+     15.4,
+     14.5,
+     17.6,
+     17.7,
+     21.0,
+     16.2,
+     17.8,
+     13.2,
+     12.1,
+     12.0,
+     15.0,
+     14.0,
+     12.5,
+     19.0,
+     13.7,
+     14.9,
+     16.4,
+     16.9,
+     17.7,
+     19.0,
+     11.1,
+     11.4,
+     12.2,
+     14.5,
+     15.5,
+     13.2,
+     12.8,
+     19.2,
+     17.2,
+     17.2,
+     15.8,
+     18.7,
+     15.1,
+     13.2,
+     13.4,
+     11.2,
+     13.7,
+     15.4,
+     18.2,
+     16.6,
+     15.4,
+     13.4,
+     13.2,
+     15.2,
+     14.9,
+     14.3,
+     15.0,
+     13.0,
+     17.4,
+     22.2,
+     18.7,
+     15.8,
+     19.0,
+     16.6,
+     17.0,
+     14.7
+    ]
+   ],
+   "classify": [],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Create a scatter plot to illustrate the correlation between Horsepower and Accelerate for cars with Edispl greater than 200."
+  ],
+  "irrelevant_tables": [
+   "car_makers",
+   "continents"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "3097": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT ACC_Percent , All_Games_Percent FROM basketball_match GROUP BY All_Home",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT ACC_Percent , All_Games_Percent FROM basketball_match GROUP BY All_Home"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Easy",
+  "db_id": "university_basketball",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "ACC_Percent",
+   "y_name": "All_Games_Percent",
+   "x_data": [
+    [
+     0.625,
+     0.875
+    ],
+    [
+     0.563
+    ],
+    [
+     0.813
+    ]
+   ],
+   "y_data": [
+    [
+     0.706,
+     0.946
+    ],
+    [
+     0.6
+    ],
+    [
+     0.8240000000000001
+    ]
+   ],
+   "classify": [
+    "14-2",
+    "14-3",
+    "15-1"
+   ],
+   "describe": "GROUP BY All_Home",
+   "sort": null
+  },
+  "nl_queries": [
+   "Scatterplot of all_games_percent vs acc percent colored by All_Home"
+  ],
+  "irrelevant_tables": [
+   "university"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "387": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT Height , Weight FROM people GROUP BY Sex",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT Height , Weight FROM people GROUP BY Sex"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Easy",
+  "db_id": "candidate_poll",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "Height",
+   "y_name": "Weight",
+   "x_data": [
+    [
+     200,
+     195
+    ],
+    [
+     188,
+     197,
+     202,
+     196,
+     193,
+     194,
+     196
+    ]
+   ],
+   "y_data": [
+    [
+     94,
+     90
+    ],
+    [
+     83,
+     85,
+     92,
+     88,
+     89,
+     88,
+     82
+    ]
+   ],
+   "classify": [
+    "F",
+    "M"
+   ],
+   "describe": "GROUP BY Sex",
+   "sort": null
+  },
+  "nl_queries": [
+   "Draw a scatter chart about the correlation between  Height and  Weight , and colored by attribute Sex."
+  ],
+  "irrelevant_tables": [
+   "candidate"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "3171": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT ACC_Percent , All_Games_Percent FROM basketball_match GROUP BY ACC_Regular_Season",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT ACC_Percent , All_Games_Percent FROM basketball_match GROUP BY ACC_Regular_Season"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Easy",
+  "db_id": "university_basketball",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "ACC_Percent",
+   "y_name": "All_Games_Percent",
+   "x_data": [
+    [
+     0.625
+    ],
+    [
+     0.813
+    ],
+    [
+     0.875
+    ],
+    [
+     0.563
+    ]
+   ],
+   "y_data": [
+    [
+     0.706
+    ],
+    [
+     0.8240000000000001
+    ],
+    [
+     0.946
+    ],
+    [
+     0.6
+    ]
+   ],
+   "classify": [
+    "10-6",
+    "13-3",
+    "14-2",
+    "9-7"
+   ],
+   "describe": "GROUP BY ACC_Regular_Season",
+   "sort": null
+  },
+  "nl_queries": [
+   "A scatter chart shows the correlation between  ACC_Percent and  All_Games_Percent , and colored by attribute ACC_Regular_Season."
+  ],
+  "irrelevant_tables": [
+   "university"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "3085": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT ACC_Percent , All_Games_Percent FROM basketball_match GROUP BY ACC_Home",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT ACC_Percent , All_Games_Percent FROM basketball_match GROUP BY ACC_Home"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Easy",
+  "db_id": "university_basketball",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "ACC_Percent",
+   "y_name": "All_Games_Percent",
+   "x_data": [
+    [
+     0.875,
+     0.563
+    ],
+    [
+     0.625,
+     0.813
+    ]
+   ],
+   "y_data": [
+    [
+     0.946,
+     0.6
+    ],
+    [
+     0.706,
+     0.8240000000000001
+    ]
+   ],
+   "classify": [
+    "6-2",
+    "7-1"
+   ],
+   "describe": "GROUP BY ACC_Home",
+   "sort": null
+  },
+  "nl_queries": [
+   "A scatter chart shows the correlation between  ACC_Percent and  All_Games_Percent , and colored by attribute ACC_Home."
+  ],
+  "irrelevant_tables": [
+   "university"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "1973": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT avg(basePrice) , min(basePrice) FROM Rooms GROUP BY decor",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT avg(basePrice) , min(basePrice) FROM Rooms GROUP BY decor"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Easy",
+  "db_id": "inn_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(basePrice)",
+   "y_name": "min(basePrice)",
+   "x_data": [
+    [
+     112.5
+    ],
+    [
+     162.5
+    ],
+    [
+     187.5
+    ]
+   ],
+   "y_data": [
+    [
+     75
+    ],
+    [
+     150
+    ],
+    [
+     150
+    ]
+   ],
+   "classify": [
+    "modern",
+    "rustic",
+    "traditional"
+   ],
+   "describe": "GROUP BY decor",
+   "sort": null
+  },
+  "nl_queries": [
+   "Please give me scatter to visualize three attr: the average and minimum price of the rooms in different decor using a scatter."
+  ],
+  "irrelevant_tables": [
+   "Reservations"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "1133": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT max(product_price) , min(product_price) FROM products GROUP BY product_type_code",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT max(product_price) , min(product_price) FROM products GROUP BY product_type_code"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Easy",
+  "db_id": "department_store",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "max(product_price)",
+   "y_name": "min(product_price)",
+   "x_data": [
+    [
+     939.57
+    ],
+    [
+     971.44
+    ]
+   ],
+   "y_data": [
+    [
+     408.82
+    ],
+    [
+     612.46
+    ]
+   ],
+   "classify": [
+    "Clothes",
+    "Hardware"
+   ],
+   "describe": "GROUP BY product_type_code",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the relationship between minimum product price and maximum product price and group by product type code in a group scatter chart."
+  ],
+  "irrelevant_tables": [
+   "Customer_Orders",
+   "Addresses"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "1241": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT avg(age) , max(age) FROM student GROUP BY Sex",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT avg(age) , max(age) FROM student GROUP BY Sex"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Easy",
+  "db_id": "dorm_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(age)",
+   "y_name": "max(age)",
+   "x_data": [
+    [
+     19.7
+    ],
+    [
+     19.5
+    ]
+   ],
+   "y_data": [
+    [
+     26
+    ],
+    [
+     27
+    ]
+   ],
+   "classify": [
+    "F",
+    "M"
+   ],
+   "describe": "GROUP BY Sex",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the relationship between oldest age and average age and group by sex in a group scatter chart."
+  ],
+  "irrelevant_tables": [
+   "Dorm",
+   "Dorm_amenity"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "2745": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT avg(age) , min(age) FROM captain GROUP BY Class",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT avg(age) , min(age) FROM captain GROUP BY Class"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Easy",
+  "db_id": "ship_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(age)",
+   "y_name": "min(age)",
+   "x_data": [
+    [
+     45
+    ],
+    [
+     43
+    ],
+    [
+     38
+    ],
+    [
+     38
+    ],
+    [
+     51.33333333333334
+    ]
+   ],
+   "y_data": [
+    [
+     45
+    ],
+    [
+     43
+    ],
+    [
+     38
+    ],
+    [
+     38
+    ],
+    [
+     40
+    ]
+   ],
+   "classify": [
+    "Armed schooner",
+    "Cutter",
+    "Frigate",
+    "Sloop-of-war",
+    "Third-rate ship of the line"
+   ],
+   "describe": "GROUP BY Class",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show me a scatter plot for the relationship between average and minimum age of captains in each class, color different classes."
+  ],
+  "irrelevant_tables": [
+   "Ship"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "541": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT avg(stu_gpa) , min(stu_gpa) FROM student GROUP BY DEPT_CODE",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT avg(stu_gpa) , min(stu_gpa) FROM student GROUP BY DEPT_CODE"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Easy",
+  "db_id": "college_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(stu_gpa)",
+   "y_name": "min(stu_gpa)",
+   "x_data": [
+    [
+     2.776666666666667
+    ],
+    [
+     2.84
+    ],
+    [
+     3.18
+    ],
+    [
+     3.87
+    ],
+    [
+     2.11
+    ]
+   ],
+   "y_data": [
+    [
+     2.26
+    ],
+    [
+     2.84
+    ],
+    [
+     3.09
+    ],
+    [
+     3.87
+    ],
+    [
+     2.11
+    ]
+   ],
+   "classify": [
+    "ACCT",
+    "BIOL",
+    "CIS",
+    "EDU",
+    "ENGL"
+   ],
+   "describe": "GROUP BY DEPT_CODE",
+   "sort": null
+  },
+  "nl_queries": [
+   "Find the relationship between minimum and average gpa of all students in each department with a scatter chart colored by department code."
+  ],
+  "irrelevant_tables": [
+   "ENROLL",
+   "DEPARTMENT"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "409": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT avg(weight) , min(weight) FROM people GROUP BY Sex",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT avg(weight) , min(weight) FROM people GROUP BY Sex"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Easy",
+  "db_id": "candidate_poll",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "avg(weight)",
+   "y_name": "min(weight)",
+   "x_data": [
+    [
+     92
+    ],
+    [
+     86.7142857142857
+    ]
+   ],
+   "y_data": [
+    [
+     90
+    ],
+    [
+     82
+    ]
+   ],
+   "classify": [
+    "F",
+    "M"
+   ],
+   "describe": "GROUP BY Sex",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show avg(weight) vs minimal weight as scatter plot use a different color for each Sex"
+  ],
+  "irrelevant_tables": [
+   "candidate"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "1172": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT age , weight FROM Dogs WHERE abandoned_yn = 1 GROUP BY name",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT age , weight FROM Dogs WHERE abandoned_yn = 1 GROUP BY name"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Medium",
+  "db_id": "dog_kennels",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "age",
+   "y_name": "weight",
+   "x_data": [
+    [
+     1
+    ],
+    [
+     6
+    ],
+    [
+     4
+    ]
+   ],
+   "y_data": [
+    [
+     4.01
+    ],
+    [
+     7.57
+    ],
+    [
+     4.36
+    ]
+   ],
+   "classify": [
+    "Evangeline",
+    "Kacey",
+    "Lyric"
+   ],
+   "describe": "GROUP BY name",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the relationship between age and weight of the dogs who have been abandoned in a group scatter chart that groups by dog's name."
+  ],
+  "irrelevant_tables": [
+   "Charges",
+   "Sizes"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": []
+   }
+  ]
+ },
+ "3272": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT sum(Population) , avg(LifeExpectancy) FROM country GROUP BY Continent",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT sum(Population) , avg(LifeExpectancy) FROM country GROUP BY Continent"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Medium",
+  "db_id": "world_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "sum(Population)",
+   "y_name": "avg(LifeExpectancy)",
+   "x_data": [
+    [
+     784475000
+    ],
+    [
+     3705025700
+    ],
+    [
+     730074600
+    ],
+    [
+     482993000
+    ],
+    [
+     30401150
+    ],
+    [
+     345780000
+    ]
+   ],
+   "y_data": [
+    [
+     52.57192982456139
+    ],
+    [
+     67.44117647058825
+    ],
+    [
+     75.14772727272728
+    ],
+    [
+     72.99189189189188
+    ],
+    [
+     69.715
+    ],
+    [
+     70.94615384615386
+    ]
+   ],
+   "classify": [
+    "Africa",
+    "Asia",
+    "Europe",
+    "North America",
+    "Oceania",
+    "South America"
+   ],
+   "describe": "GROUP BY Continent",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show sum(population) vs mean lifeexpectancy as scatter plot use a different color for each Continent"
+  ],
+  "irrelevant_tables": [
+   "countrylanguage",
+   "city"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "2709": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT count(*) , sum(enrollment) FROM school GROUP BY County",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT count(*) , sum(enrollment) FROM school GROUP BY County"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Medium",
+  "db_id": "school_finance",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "count(*)",
+   "y_name": "sum(enrollment)",
+   "x_data": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     3
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ]
+   ],
+   "y_data": [
+    [
+     601
+    ],
+    [
+     852
+    ],
+    [
+     1098
+    ],
+    [
+     984
+    ],
+    [
+     620
+    ]
+   ],
+   "classify": [
+    "20 Elkhart",
+    "46 LaPorte 71 St. Joseph",
+    "50 Marshall",
+    "71 St. Joseph",
+    "75 Starke"
+   ],
+   "describe": "GROUP BY County",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the relationship between the number of schools in each county and total enrollment in each county by a grouped scatter plot."
+  ],
+  "irrelevant_tables": [
+   "endowment",
+   "budget"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "1214": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT count(*) , sum(student_capacity) FROM dorm GROUP BY gender",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT count(*) , sum(student_capacity) FROM dorm GROUP BY gender"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Medium",
+  "db_id": "dorm_1",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "count(*)",
+   "y_name": "sum(student_capacity)",
+   "x_data": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     5
+    ]
+   ],
+   "y_data": [
+    [
+     128
+    ],
+    [
+     116
+    ],
+    [
+     1136
+    ]
+   ],
+   "classify": [
+    "F",
+    "M",
+    "X"
+   ],
+   "describe": "GROUP BY gender",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show the relationship between the number of dorms and total capacity and group by gender with a group scatter chart."
+  ],
+  "irrelevant_tables": [
+   "Lives_in",
+   "Dorm_amenity"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "classify"
+    ]
+   }
+  ]
+ },
+ "3056": {
+  "vis_query": {
+   "vis_part": "Visualize SCATTER",
+   "data_part": {
+    "sql_part": "SELECT sum(number_of_platforms) , sum(total_passengers) FROM station GROUP BY Location",
+    "binning": ""
+   },
+   "VQL": "Visualize SCATTER SELECT sum(number_of_platforms) , sum(total_passengers) FROM station GROUP BY Location"
+  },
+  "chart": "Grouping Scatter",
+  "hardness": "Medium",
+  "db_id": "train_station",
+  "vis_obj": {
+   "chart": "scatter",
+   "x_name": "sum(number_of_platforms)",
+   "y_name": "sum(total_passengers)",
+   "x_data": [
+    [
+     13
+    ],
+    [
+     17
+    ],
+    [
+     140
+    ]
+   ],
+   "y_data": [
+    [
+     36.331
+    ],
+    [
+     29.658
+    ],
+    [
+     498.50700000000006
+    ]
+   ],
+   "classify": [
+    "Birmingham",
+    "Glasgow",
+    "London"
+   ],
+   "describe": "GROUP BY Location",
+   "sort": null
+  },
+  "nl_queries": [
+   "Draw a scatterplot of sum(number of platforms) vs total number of total passengers where sum(number of platforms) is on the x-axis and points are colored by Location"
+  ],
+  "irrelevant_tables": [
+   "train_station",
+   "train"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ]
+   }
+  ]
+ },
+ "4005": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT year, avg(salary), league_id FROM salary GROUP BY year, league_id",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT year, avg(salary), league_id FROM salary GROUP BY year, league_id"
+  },
+  "chart": "Grouping Line",
+  "hardness": "Easy",
+  "db_id": "baseball_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "year",
+   "y_name": "avg(salary)",
+   "x_data": [
+    [
+     1985,
+     1986,
+     1987,
+     1988,
+     1989,
+     1990,
+     1991,
+     1992,
+     1993,
+     1994,
+     1995,
+     1996,
+     1997,
+     1998,
+     1999,
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015
+    ]
+   ],
+   "y_data": [
+    [
+     500249.3176470588,
+     433925.0693641619,
+     427857.76802507835,
+     452374.17034700315,
+     511116.4865671642,
+     525913.727735369,
+     879587.5474683545,
+     1085608.5562130178,
+     923882.9912087912,
+     971003.2204899777,
+     890698.7373737374,
+     1000406.7262931034,
+     1169651.3779697623,
+     1207658.0319548873,
+     1468880.6242990654,
+     1983096.549107143,
+     2232801.3391684904,
+     2342579.4053452117,
+     2614933.0605381164,
+     2469002.5239179954,
+     2590986.616438356,
+     2616445.6961451247,
+     2623749.153674833,
+     2870790.4449244062,
+     3184368.693208431,
+     3142161.1689497717,
+     3156654.9042316256,
+     3277278.0,
+     3688940.2014742014,
+     3935543.744680851,
+     4212445.024875622
+    ],
+    [
+     455597.0169491525,
+     402337.86734693876,
+     441846.58116883115,
+     453901.1907514451,
+     502052.3617021277,
+     500415.81856540084,
+     908126.7018970189,
+     1017651.1160092808,
+     1028575.5833333334,
+     1130703.0827586206,
+     1039864.5458248473,
+     1055235.1798715203,
+     1267829.6471861473,
+     1364396.5622317595,
+     1503986.4458598725,
+     2004401.6701030927,
+     2333183.8734491314,
+     2449016.0428211587,
+     2524939.5879265093,
+     2517280.1913265307,
+     2681580.8142493637,
+     3088941.970899471,
+     3304390.882951654,
+     3449574.2849872774,
+     3380833.0621761656,
+     3431360.3903061226,
+     3505557.023076923,
+     3662264.0852130326,
+     3757664.181372549,
+     4030561.0,
+     4387324.503614458
+    ]
+   ],
+   "classify": [
+    "NL",
+    "AL"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Create a line chart depicting the yearly trends in average salaries for basketball players across various leagues."
+  ],
+  "irrelevant_tables": [
+   "all_star",
+   "pitching"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ]
+   }
+  ]
+ },
+ "4027": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Launch_year, count(*), Slots FROM chip_model GROUP BY Launch_year, Slots",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Launch_year, Launch_year, Slots FROM chip_model GROUP BY Launch_year, Slots"
+  },
+  "chart": "Grouping Line",
+  "hardness": "Easy",
+  "db_id": "phone_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Launch_year",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     2002,
+     2003,
+     2004,
+     2005
+    ]
+   ],
+   "y_data": [
+    [
+     2,
+     0,
+     3,
+     3
+    ],
+    [
+     0,
+     3,
+     3,
+     0
+    ]
+   ],
+   "classify": [
+    "1CFII,1SD",
+    "1SD"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Generate a line chart displaying the annual count of launched chip models, with color differentiation based on slots."
+  ],
+  "irrelevant_tables": [
+   "phone",
+   "screen_mode"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ]
+   }
+  ]
+ },
+ "942@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT date_account_opened , COUNT(date_account_opened) FROM Accounts GROUP BY other_account_details ORDER BY date_account_opened DESC",
+    "binning": "BIN date_account_opened BY YEAR"
+   },
+   "VQL": "Visualize LINE SELECT date_account_opened , COUNT(date_account_opened) FROM Accounts GROUP BY other_account_details ORDER BY date_account_opened DESC BIN date_account_opened BY YEAR"
+  },
+  "chart": "Grouping Line",
+  "hardness": "Extra Hard",
+  "db_id": "customers_and_invoices",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "date_account_opened",
+   "y_name": "COUNT(date_account_opened)",
+   "x_data": [
+    [
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     1,
+     2,
+     0,
+     1,
+     0,
+     2,
+     1,
+     1,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "classify": [
+    "Regular",
+    "VIP"
+   ],
+   "describe": "GROUP BY other_account_details, BIN date_account_opened BY YEAR",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "How many accounts are opened in each year? Show a group line chart that group by other account details, and could you order by the x axis in asc?"
+  ],
+  "irrelevant_tables": [
+   "Order_Items",
+   "Invoice_Line_Items"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "1349@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Start_from , COUNT(Start_from) FROM hiring GROUP BY Is_full_time ORDER BY Start_from ASC",
+    "binning": "BIN Start_from BY YEAR"
+   },
+   "VQL": "Visualize LINE SELECT Start_from , COUNT(Start_from) FROM hiring GROUP BY Is_full_time ORDER BY Start_from ASC BIN Start_from BY YEAR"
+  },
+  "chart": "Grouping Line",
+  "hardness": "Extra Hard",
+  "db_id": "employee_hire_evaluation",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Start_from",
+   "y_name": "COUNT(Start_from)",
+   "x_data": [
+    [
+     "2003",
+     "2004",
+     "2005",
+     "2006",
+     "2007",
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   ],
+   "classify": [
+    "F",
+    "T"
+   ],
+   "describe": "GROUP BY Is_full_time, BIN Start_from BY YEAR",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Draw a line chart about the change of the amount of Start_from over Start_from , and group by attribute Is_full_time and bin start_from by year, rank x axis in asc order."
+  ],
+  "irrelevant_tables": [
+   "shop",
+   "evaluation"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "647@x_name@DESC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT year , count(*) FROM SECTION GROUP BY semester ,  year ORDER BY year DESC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT year , count(*) FROM SECTION GROUP BY semester ,  year ORDER BY year DESC"
+  },
+  "chart": "Grouping Line",
+  "hardness": "Hard",
+  "db_id": "college_2",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "year",
+   "y_name": "count(*)",
+   "x_data": [
+    [
+     "2010",
+     "2009",
+     "2008",
+     "2007",
+     "2006",
+     "2005",
+     "2004",
+     "2003",
+     "2002",
+     "2001"
+    ]
+   ],
+   "y_data": [
+    [
+     5,
+     7,
+     1,
+     6,
+     8,
+     4,
+     3,
+     6,
+     9,
+     2
+    ],
+    [
+     6,
+     2,
+     9,
+     6,
+     5,
+     4,
+     4,
+     6,
+     4,
+     3
+    ]
+   ],
+   "classify": [
+    "Fall",
+    "Spring"
+   ],
+   "describe": "GROUP BY semester, GROUP BY year",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "How many courses are provided in each year? Visualize with a group line chart grouping by semester, could you list x axis in asc order?"
+  ],
+  "irrelevant_tables": [
+   "course",
+   "prereq"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "4033": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Year, max(Accelerate), Cylinders FROM cars_data where year >=1973 and year<1980 and Cylinders in (4,6,8) GROUP BY Year, Cylinders",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Year, max(Accelerate), Cylinders FROM cars_data where year >=1973 and year<1980 and Cylinders in (4,6,8) GROUP BY Year, Cylinders"
+  },
+  "chart": "Grouping Line",
+  "hardness": "Hard",
+  "db_id": "car_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Year",
+   "y_name": "max(Accelerate)",
+   "x_data": [
+    [
+     1973,
+     1974,
+     1975,
+     1976,
+     1977,
+     1978,
+     1979
+    ]
+   ],
+   "y_data": [
+    [
+     21.0,
+     21.0,
+     18.5,
+     22.2,
+     18.6,
+     21.5,
+     24.8
+    ],
+    [
+     18.0,
+     18.0,
+     21.0,
+     21.0,
+     19.0,
+     19.2,
+     18.2
+    ],
+    [
+     14.5,
+     16.0,
+     14.5,
+     15.0,
+     19.0,
+     15.5,
+     22.2
+    ]
+   ],
+   "classify": [
+    "4",
+    "6",
+    "8"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "From 1973 to 1979, show the maximum acceleration of cars with 4, 6, and 8 cylinders each year. Line chart."
+  ],
+  "irrelevant_tables": [
+   "car_makers",
+   "continents"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ]
+   }
+  ]
+ },
+ "1484@x_name@ASC": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Season , COUNT(Season) FROM game GROUP BY Away_team ,  Season ORDER BY Season ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Season , COUNT(Season) FROM game GROUP BY Away_team ,  Season ORDER BY Season ASC"
+  },
+  "chart": "Grouping Line",
+  "hardness": "Hard",
+  "db_id": "game_injury",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Season",
+   "y_name": "COUNT(Season)",
+   "x_data": [
+    [
+     "2007",
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012",
+     "2013"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     2,
+     1,
+     1,
+     2,
+     1
+    ],
+    [
+     1,
+     2,
+     1,
+     1,
+     1,
+     3,
+     1
+    ],
+    [
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "classify": [
+    "Bunyodkor",
+    "Pakhtakor",
+    "Quruvchi"
+   ],
+   "describe": "GROUP BY Away_team, GROUP BY Season",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "List the number of games in each season and group by away team in a group line chart, and order in asc by the X-axis please."
+  ],
+  "irrelevant_tables": [
+   "injury_accident",
+   "stadium"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ],
+    "sort_by": "axis"
+   }
+  ]
+ },
+ "4034": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT year, max(salary), team_id FROM salary WHERE team_id in ('ATL', 'ARI', 'CHA') and year >= 2000 GROUP BY year, team_id",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT year, max(salary), team_id FROM salary WHERE team_id in ('ATL', 'ARI', 'CHA') and year >= 2000 GROUP BY year, team_id"
+  },
+  "chart": "Grouping Line",
+  "hardness": "Medium",
+  "db_id": "baseball_1",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "year",
+   "y_name": "max(salary)",
+   "x_data": [
+    [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015
+    ]
+   ],
+   "y_data": [
+    [
+     13350000,
+     13350000,
+     13350000,
+     15000000,
+     16000000,
+     11000000,
+     10673328,
+     9100546,
+     15100546,
+     11666666,
+     8500000,
+     5850000,
+     7750000,
+     10000000,
+     11000000,
+     12000000
+    ],
+    [
+     11100000,
+     12500000,
+     13100000,
+     14750000,
+     15333333,
+     16061802,
+     14503543,
+     14500000,
+     15975184,
+     15500000,
+     15000000,
+     15000000,
+     14000000,
+     13146942,
+     14250000,
+     12000000
+    ],
+    [
+     7100000,
+     9927000,
+     9927000,
+     9000000,
+     14000000,
+     8750000,
+     14166667,
+     14833333,
+     15666666,
+     14000000,
+     15000000,
+     16000000,
+     17000000,
+     16157271,
+     15000000,
+     15750000
+    ]
+   ],
+   "classify": [
+    "ARI",
+    "ATL",
+    "CHA"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "The maximum salary of players in teams ARI, ATL, and CHA in each year start from 2000. Line chart."
+  ],
+  "irrelevant_tables": [
+   "all_star",
+   "pitching"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ]
+   }
+  ]
+ },
+ "4016": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT year, count(*), semester from section where year >=2005 GROUP BY year, semester",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT year, count(*), semester from section where year >=2005 GROUP BY year, semester"
+  },
+  "chart": "Grouping Line",
+  "hardness": "Medium",
+  "db_id": "college_2",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "year",
+   "y_name": "semester",
+   "x_data": [
+    [
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010
+    ]
+   ],
+   "y_data": [
+    [
+     4,
+     8,
+     6,
+     1,
+     7,
+     5
+    ],
+    [
+     4,
+     5,
+     6,
+     9,
+     2,
+     6
+    ]
+   ],
+   "classify": [
+    "Fall",
+    "Spring"
+   ],
+   "describe": "",
+   "sort": null
+  },
+  "nl_queries": [
+   "Show me the trend of the number of courses in Fall and Spring from 2005 to 2010 by a grouping line chart."
+  ],
+  "irrelevant_tables": [
+   "advisor",
+   "course"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ]
+   }
+  ]
+ },
+ "2005": {
+  "vis_query": {
+   "vis_part": "Visualize LINE",
+   "data_part": {
+    "sql_part": "SELECT Date_Payment_Made , Amount_Payment FROM Payments GROUP BY Payment_Method_Code ,  Date_Payment_Made ORDER BY Date_Payment_Made ASC",
+    "binning": ""
+   },
+   "VQL": "Visualize LINE SELECT Date_Payment_Made , Amount_Payment FROM Payments GROUP BY Payment_Method_Code ,  Date_Payment_Made ORDER BY Date_Payment_Made ASC"
+  },
+  "chart": "Grouping Line",
+  "hardness": "Medium",
+  "db_id": "insurance_policies",
+  "vis_obj": {
+   "chart": "line",
+   "x_name": "Date_Payment_Made",
+   "y_name": "Amount_Payment",
+   "x_data": [
+    [
+     "2017-05-03",
+     "2017-05-04",
+     "2017-05-28",
+     "2017-06-24",
+     "2017-07-31",
+     "2017-08-06",
+     "2017-10-07",
+     "2017-12-16",
+     "2018-01-10",
+     "2018-01-19",
+     "2018-01-28",
+     "2018-02-16",
+     "2018-02-18",
+     "2018-02-24"
+    ]
+   ],
+   "y_data": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     177130,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     123255,
+     0,
+     0,
+     0,
+     38324,
+     71246,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     448613,
+     456098,
+     423154,
+     0,
+     0,
+     0,
+     407235,
+     0,
+     319142,
+     241730,
+     235893,
+     0
+    ],
+    [
+     172309,
+     0,
+     155654,
+     0,
+     0,
+     0,
+     0,
+     459407,
+     0,
+     0,
+     0,
+     0,
+     0,
+     7343
+    ]
+   ],
+   "classify": [
+    "American Express",
+    "Discover Card",
+    "MasterCard",
+    "Visa"
+   ],
+   "describe": "GROUP BY Payment_Method_Code, GROUP BY Date_Payment_Made",
+   "sort": {
+    "channel": "x",
+    "order": "ascending"
+   }
+  },
+  "nl_queries": [
+   "Give me a line chart to show the trend of the amount of each payment of different payment methods, ordered by the payment date in ascending order."
+  ],
+  "irrelevant_tables": [
+   "Settlements",
+   "Customer_Policies"
+  ],
+  "query_meta": [
+   {
+    "channel_specified": [
+     "x",
+     "y",
+     "classify"
+    ],
+    "sort_by": "field"
+   }
+  ]
+ }
+}

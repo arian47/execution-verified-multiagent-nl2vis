@@ -1,0 +1,6 @@
+The file {DATA_FILE} is in the current directory.
+{GOAL}
+Write a Python script named chart.py that reads {DATA_FILE} and displays one chart with plt.show() or fig.show().
+Do not use plt.savefig or fig.write_html.
+Run chart.py with python3 and fix any error until it runs without error. Then stop.
+This is non-interactive: no one will answer questions, so make every decision yourself and finish the task.

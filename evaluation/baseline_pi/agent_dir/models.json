@@ -1,0 +1,21 @@
+{
+  "providers": {
+    "anthropic": {
+      "modelOverrides": {
+        "claude-sonnet-5": {
+          "maxTokens": 16384,
+          "thinkingLevelMap": {
+            "off": null
+          }
+        }
+      }
+    },
+    "mistral": {
+      "modelOverrides": {
+        "codestral-latest": {
+          "maxTokens": 16384
+        }
+      }
+    }
+  }
+}
