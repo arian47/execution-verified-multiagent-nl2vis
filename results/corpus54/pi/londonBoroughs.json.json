@@ -39,5 +39,6 @@
   "flagged_shell": false,
   "thinking_wire": null,
   "stop_reason": "finished",
-  "capture_redo": null
+  "capture_redo": null,
+  "model_calls": 15
 }

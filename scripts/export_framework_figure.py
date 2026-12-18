@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Export Figure 1 from the camera-ready PDF to docs/assets/framework.png.
+"""Render Figure 1 (the TikZ framework figure in paper/main.tex) to docs/assets/framework.png.
 
-Requires a built paper/build/main.pdf (run scripts/build_paper.py first)
-and pdftoppm from poppler. No API calls.
+Builds a standalone document from the figure's TikZ source with the paper's fonts
+(T1, newtxtext, helvet, courier, as loaded by aaai2027.sty), then rasterizes it.
+Requires pdflatex and pdftoppm (poppler). No API calls.
 
 Command recorded for the release build:
-  pdftoppm -png -f N -l N -r 200 paper/build/main.pdf /tmp/framework-page
-  (then crop the figure region to docs/assets/framework.png)
+  python scripts/export_framework_figure.py
+  (pdflatex framework.tex, then pdftoppm -png -r 300 -singlefile framework.pdf docs/assets/framework)
 """
 
 from __future__ import annotations
@@ -22,52 +23,40 @@ sys.path.insert(0, str(REPO))
 from paths import repo_root  # noqa: E402
 
 REPO = repo_root()
-PDF = REPO / "paper" / "build" / "main.pdf"
+TEX = REPO / "paper" / "main.tex"
 OUT = REPO / "docs" / "assets" / "framework.png"
+
+HEADER = r"""\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{helvet}
+\usepackage{courier}
+\usepackage{xcolor}
+\usepackage{tikz}
+"""
+
+
+def figure_source(text: str) -> str:
+    """Preamble block (libraries, colors, commands, styles) and the tikzpicture of fig:framework."""
+    start = text.index("\\usetikzlibrary{arrows.meta,backgrounds,calc,shadows,shapes.geometric}")
+    figure = text.index("\\begin{figure*}[t]", start)
+    picture = text.index("\\begin{tikzpicture}", figure)
+    end = text.index("\\end{tikzpicture}", picture) + len("\\end{tikzpicture}")
+    if "\\label{fig:framework}" not in text[end : text.index("\\end{figure*}", end)]:
+        raise SystemExit("tikzpicture found is not fig:framework")
+    return HEADER + text[start:figure] + "\\begin{document}\n" + text[picture:end] + "\n\\end{document}\n"
 
 
 def main() -> None:
-    if not PDF.is_file():
-        raise SystemExit(f"missing {PDF}; run scripts/build_paper.py first")
-    if not shutil.which("pdftoppm"):
-        raise SystemExit("pdftoppm not on PATH (install poppler)")
-    # Figure 1 is the tikz framework figure near the start of the Framework section.
-    # Page index is taken from the camera-ready build (1-based for pdftoppm).
-    page = 3
+    for tool in ("pdflatex", "pdftoppm"):
+        if not shutil.which(tool):
+            raise SystemExit(f"{tool} not on PATH")
+    source = figure_source(TEX.read_text(encoding="utf-8"))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        prefix = Path(tmp) / "page"
-        cmd = [
-            "pdftoppm",
-            "-png",
-            "-f",
-            str(page),
-            "-l",
-            str(page),
-            "-r",
-            "200",
-            str(PDF),
-            str(prefix),
-        ]
-        print("+", " ".join(cmd), flush=True)
-        subprocess.check_call(cmd)
-        rendered = Path(f"{prefix}-3.png")
-        if not rendered.is_file():
-            # pdftoppm may emit -01 or -1 depending on version
-            candidates = sorted(Path(tmp).glob("page*.png"))
-            if not candidates:
-                raise SystemExit("pdftoppm produced no PNG")
-            rendered = candidates[0]
-        # Crop to the figure band: keep the upper portion of the page where fig:framework sits.
-        try:
-            from PIL import Image
-        except ImportError as exc:
-            raise SystemExit("Pillow required to crop the figure") from exc
-        image = Image.open(rendered)
-        width, height = image.size
-        # Heuristic crop for the floating figure* near the top of page 3.
-        cropped = image.crop((0, int(height * 0.02), width, int(height * 0.42)))
-        cropped.save(OUT)
+        (Path(tmp) / "framework.tex").write_text(source, encoding="utf-8")
+        subprocess.check_call(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "framework.tex"], cwd=tmp, stdout=subprocess.DEVNULL)
+        subprocess.check_call(["pdftoppm", "-png", "-r", "300", "-singlefile", str(Path(tmp) / "framework.pdf"), str(OUT.with_suffix(""))])
     print("wrote", OUT)
 
 

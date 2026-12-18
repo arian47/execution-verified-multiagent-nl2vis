@@ -13,3 +13,5 @@
 
 `evaluation/analysis/paper_tables.py` reads only `results/`, `data/`, `paper/`, and
 `evaluation/config/`, and writes `paper/numbers.tex`.
+
+`model_calls` was added to the released records from the full run folders, which are not part of this release.

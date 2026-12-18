@@ -565,17 +565,17 @@
 \newcommand{\CorpusFrameworkClaudeFiveWithGoal}{269/270}
 % five-goal batch JSONL, intent dataset_explore
 \newcommand{\CorpusFrameworkClaudeFiveExplore}{1}
-% anonymous.4open.science/r/lida-1F54 report.pdf counts ; context only, model as named in the report
+% https://github.com/arian47/lida report.pdf counts ; context only, model as named in the report
 \newcommand{\LidaReModel}{MiniMax 2.7}
-% anonymous.4open.science/r/lida-1F54 report.pdf counts ; context only, Vega CSV files
+% https://github.com/arian47/lida report.pdf counts ; context only, Vega CSV files
 \newcommand{\LidaReDatasets}{23}
-% anonymous.4open.science/r/lida-1F54 report.pdf counts ; context only, datasets times goals per dataset
+% https://github.com/arian47/lida report.pdf counts ; context only, datasets times goals per dataset
 \newcommand{\LidaReGoals}{115}
-% anonymous.4open.science/r/lida-1F54 report.pdf counts ; context only, failed over goals
+% https://github.com/arian47/lida report.pdf counts ; context only, failed over goals
 \newcommand{\LidaReVER}{22.6\%}
-% anonymous.4open.science/r/lida-1F54 report.pdf counts ; context only, parser-level over failed
+% https://github.com/arian47/lida report.pdf counts ; context only, parser-level over failed
 \newcommand{\LidaReParserShare}{80.8\%}
-% anonymous.4open.science/r/lida-1F54 report.pdf counts ; context only, non-parser failures over goals
+% https://github.com/arian47/lida report.pdf counts ; context only, non-parser failures over goals
 \newcommand{\LidaReExecVER}{4.3\%}
 % data/vega_datasets, CSV or JSON list of records
 \newcommand{\CorpusTabularFiles}{47}
@@ -589,6 +589,50 @@
 \newcommand{\CorpusFrameworkLaterTotal}{24}
 % three recorded batches, round 2 or 3 and ver_ship_fail false, summed
 \newcommand{\CorpusFrameworkRecoveredTotal}{22}
+% viseval150/framework records, model_calls, mean
+\newcommand{\ModelCallsMeanFrameworkVisEval}{20.31}
+% viseval150/framework records, model_calls, median
+\newcommand{\ModelCallsMedianFrameworkVisEval}{20}
+% viseval150/framework records, model_calls, max
+\newcommand{\ModelCallsMaxFrameworkVisEval}{28}
+% viseval150/pi records, model_calls, mean
+\newcommand{\ModelCallsMeanPiVisEval}{8.07}
+% viseval150/pi records, model_calls, median
+\newcommand{\ModelCallsMedianPiVisEval}{6.5}
+% viseval150/pi records, model_calls, max
+\newcommand{\ModelCallsMaxPiVisEval}{30}
+% corpus54/pi records, model_calls, mean
+\newcommand{\ModelCallsMeanPiCorpus}{7.46}
+% corpus54/pi records, model_calls, median
+\newcommand{\ModelCallsMedianPiCorpus}{5}
+% corpus54/pi records, model_calls, max
+\newcommand{\ModelCallsMaxPiCorpus}{30}
+% corpus54/pi records, shippable false
+\newcommand{\PiCorpusFailTotal}{11}
+% corpus54/pi records, shippable false; data/vega_datasets content is Flat
+\newcommand{\PiCorpusFailFlat}{6}
+% corpus54/pi records, shippable false; data/vega_datasets content is TopoJSON
+\newcommand{\PiCorpusFailTopoJSON}{3}
+% corpus54/pi records, shippable false; data/vega_datasets content is Nested
+\newcommand{\PiCorpusFailNested}{1}
+% corpus54/pi records, shippable false; data/vega_datasets content is Graph
+\newcommand{\PiCorpusFailGraph}{1}
+% corpus54/pi records, shippable false; failure_cause starts with TypeError
+\newcommand{\PiCorpusFailTypeError}{6}
+% corpus54/pi records, shippable false; failure_cause starts with KeyError
+\newcommand{\PiCorpusFailKeyError}{5}
+% corpus54/pi records, shippable false; stop_reason finished
+\newcommand{\PiCorpusFailFinished}{9}
+% corpus54/pi records, shippable false; stop_reason finished, word form
+\newcommand{\PiCorpusFailFinishedWord}{Nine}
+% corpus54/pi records, shippable false; stop_reason finished and attempts 0 (chart.py never run)
+\newcommand{\PiCorpusFailFinishedNoRun}{3}
+% corpus54/pi records, shippable false; stop_reason finished and attempts 0 (chart.py never run), word form
+\newcommand{\PiCorpusFailFinishedNoRunWord}{three}
+% corpus54/pi records, shippable false; stop_reason calls (model-call limit)
+\newcommand{\PiCorpusFailCallLimit}{2}
+% corpus54/pi records, shippable false; stop_reason calls (model-call limit), word form
+\newcommand{\PiCorpusFailCallLimitWord}{two}
 % discordant_items.csv, row count
 \newcommand{\DiscordantItems}{49}
 % discordant_items.csv, hand_label empty

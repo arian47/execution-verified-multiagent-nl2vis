@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline reproduction: regenerate numbers.tex, verify 302 macros, tests, PDF.
+"""Offline reproduction: regenerate numbers.tex, verify 324 macros, tests, PDF.
 
 No model API calls. Use --skip-pdf when TeX Live is unavailable (CI does this).
 """
@@ -19,6 +19,7 @@ from paths import repo_root  # noqa: E402
 
 REPO = repo_root()
 NUMBERS = REPO / "paper" / "numbers.tex"
+EXPECTED_MACROS = 324
 
 
 def run(cmd: list[str]) -> None:
@@ -39,8 +40,8 @@ def verify_numbers() -> None:
     after = NUMBERS.read_text(encoding="utf-8")
     left = _macros(before)
     right = _macros(after)
-    if len(left) != 302 or len(right) != 302:
-        raise SystemExit(f"expected 302 macros, got before={len(left)} after={len(right)}")
+    if len(left) != EXPECTED_MACROS or len(right) != EXPECTED_MACROS:
+        raise SystemExit(f"expected {EXPECTED_MACROS} macros, got before={len(left)} after={len(right)}")
     if left != right:
         diffs = sorted(k for k in set(left) | set(right) if left.get(k) != right.get(k))
         raise SystemExit(f"numbers.tex mismatch on {len(diffs)} macros: {diffs[:20]}")

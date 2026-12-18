@@ -21,5 +21,5 @@ authored by us.
 
 ## Paper text
 
-The paper text belongs to the authors and carries the copyright notice printed in
-the PDF. There is no separate license file for the paper body beyond that notice.
+Copyright of the paper text is held by the authors. The paper is not covered by the
+repository's code or data licenses.

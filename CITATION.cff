@@ -39,3 +39,10 @@ preferred-citation:
     name: "Workshop on Agentic Software Engineering at AAAI-27"
   notes: "Non-archival"
   url: "https://openreview.net/forum?id=lypVVJ4SRj"
+  identifiers:
+    - type: doi
+      value: "10.48550/arXiv.2612.13330"
+      description: "arXiv"
+    - type: url
+      value: "https://openreview.net/forum?id=lypVVJ4SRj"
+      description: "OpenReview"

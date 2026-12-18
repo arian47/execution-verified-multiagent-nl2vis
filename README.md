@@ -8,7 +8,7 @@ Arian Yavari, Christian Gagné, Jiayi Hong
 Université Laval, Québec, QC, Canada
 
 Accepted at the Workshop on Agentic Software Engineering (AgenticSE) at AAAI-27 (non-archival), Montréal, February 23, 2027.  
-OpenReview: https://openreview.net/forum?id=lypVVJ4SRj
+OpenReview: https://openreview.net/forum?id=lypVVJ4SRj · arXiv: https://arxiv.org/abs/2612.13330
 
 ## Overview
 
@@ -80,7 +80,7 @@ python scripts/setup.py            # tested on macOS 27.2.1
 python scripts/reproduce.py
 ```
 
-Expected: all 302 macros in `paper/numbers.tex` match the regenerated values; offline tests pass; runner `--help` checks pass; paper PDF builds.  
+Expected: all 324 macros in `paper/numbers.tex` match the regenerated values; offline tests pass; runner `--help` checks pass; paper PDF builds.  
 Run time: under a minute on the tested machine.
 
 Without TeX Live (CI uses this):
@@ -161,7 +161,10 @@ The three framework batches on the corpus were run before the paired comparison 
   booktitle = {Workshop on Agentic Software Engineering at AAAI-27},
   year      = {2027},
   note      = {Non-archival},
-  url       = {https://openreview.net/forum?id=lypVVJ4SRj}
+  url       = {https://openreview.net/forum?id=lypVVJ4SRj},
+  eprint        = {2612.13330},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE}
 }
 ```
 

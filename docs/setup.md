@@ -7,7 +7,7 @@ python3.14 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
 python scripts/setup.py     # Pi 1.3.0 + VisEval + experiment deps (tested on macOS)
-python scripts/reproduce.py # numbers.tex (302 macros), offline tests, PDF
+python scripts/reproduce.py # numbers.tex (324 macros), offline tests, PDF
 ```
 
 On machines without TeX Live:

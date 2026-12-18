@@ -580,8 +580,8 @@ def _proposed_counts() -> tuple[int, int, dict[str, int]]:
 FIVE_GOAL_JSONL = REPO / "results/corpus54/framework/claude_5goals_goals.jsonl"
 
 
-# Re-engineered LIDA (the parity decisions doc): counts as stated in report/report.pdf of the anonymous
-# repository https://anonymous.4open.science/r/lida-1F54/ (pages 1-2: 23 Vega CSVs, 5 goals each,
+# Re-engineered LIDA (the parity decisions doc): counts as stated in report/report.pdf of the
+# repository https://github.com/arian47/lida (pages 1-2: 23 Vega CSVs, 5 goals each,
 # 26 of 115 failed, 21 of them parser-level). No per-goal records exist, so only these counts are
 # kept and every share is computed from them. The report names MiniMax 2.7 at temperature 0; its
 # notebook (report/report.ipynb) sets MiniMax-M2.5 at temperature 0.5. Context only, never compared.
@@ -592,7 +592,7 @@ LIDA_RE_PARSER = 21
 
 
 def _lida_reengineered_macros(macros: "_Macros") -> None:
-    source = "anonymous.4open.science/r/lida-1F54 report.pdf counts ; context only"
+    source = "https://github.com/arian47/lida report.pdf counts ; context only"
     goals = LIDA_RE_DATASETS * LIDA_RE_GOALS_PER_DATASET
     macros.add("LidaReModel", "MiniMax 2.7", source + ", model as named in the report")
     macros.add("LidaReDatasets", str(LIDA_RE_DATASETS), source + ", Vega CSV files")
@@ -632,6 +632,71 @@ def _corpus_kind_macros(macros: "_Macros", recorded: dict[str, list[dict]]) -> N
     recovered = [row for row in later if not _truthy(row["ver_ship_fail"])]
     macros.add("CorpusFrameworkLaterTotal", str(len(later)), "three recorded batches, reliability_round 2 or 3, summed")
     macros.add("CorpusFrameworkRecoveredTotal", str(len(recovered)), "three recorded batches, round 2 or 3 and ver_ship_fail false, summed")
+
+
+def _model_call_macros(macros: "_Macros", loaded: dict[str, list[dict]]) -> None:
+    """Model calls per item (record field model_calls)."""
+    def plain(number: float) -> str:
+        return str(int(number)) if float(number).is_integer() else f"{number:.1f}"
+
+    for key, stem in (
+        ("viseval150/framework", "FrameworkVisEval"),
+        ("viseval150/pi", "PiVisEval"),
+        ("corpus54/pi", "PiCorpus"),
+    ):
+        calls = [row["model_calls"] for row in loaded[key]]
+        if any(not isinstance(value, int) for value in calls):
+            raise SystemExit(f"{key} model_calls missing")
+        source = f"{key} records, model_calls"
+        macros.add(f"ModelCallsMean{stem}", f"{statistics.fmean(calls):.2f}", source + ", mean")
+        macros.add(f"ModelCallsMedian{stem}", plain(statistics.median(calls)), source + ", median")
+        macros.add(f"ModelCallsMax{stem}", plain(max(calls)), source + ", max")
+
+
+def _corpus_json_kind(name: str) -> str:
+    loaded = json.loads((REPO / "data/vega_datasets" / name).read_text(encoding="utf-8"))
+    if isinstance(loaded, dict) and loaded.get("type") == "Topology":
+        return "TopoJSON"
+    if isinstance(loaded, list) and loaded and all(isinstance(row, dict) for row in loaded):
+        if all(set(row) == {"source", "target"} for row in loaded):
+            return "Graph"
+        if any(isinstance(value, (dict, list)) for row in loaded for value in row.values()):
+            return "Nested"
+        return "Flat"
+    return "Other"
+
+
+def _pi_corpus_failure_macros(macros: "_Macros", pi_corpus: list[dict]) -> None:
+    """Non-shippable baseline corpus runs: file kind (read from the data), error type, how the run ended."""
+    words = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+    failed = [row for row in pi_corpus if not row["shippable"]]
+    if any(not row["item_id"].endswith(".json") for row in failed):
+        raise SystemExit("non-JSON baseline corpus failure")
+    source = "corpus54/pi records, shippable false"
+    macros.add("PiCorpusFailTotal", str(len(failed)), source)
+    kinds = [_corpus_json_kind(row["item_id"]) for row in failed]
+    for kind in ("Flat", "TopoJSON", "Nested", "Graph"):
+        macros.add(f"PiCorpusFail{kind}", str(kinds.count(kind)), source + f"; data/vega_datasets content is {kind}")
+    errors = [(row["failure_cause"] or "").split(":")[0] for row in failed]
+    for error in ("TypeError", "KeyError"):
+        macros.add(f"PiCorpusFail{error}", str(errors.count(error)), source + f"; failure_cause starts with {error}")
+    if kinds.count("Other") or len(failed) != errors.count("TypeError") + errors.count("KeyError"):
+        raise SystemExit(f"baseline corpus failures {kinds} {errors}")
+    finished = [row for row in failed if row["stop_reason"] == "finished"]
+    no_run = [row for row in finished if row["attempts"] == 0]
+    limit = [row for row in failed if row["stop_reason"] == "calls"]
+    if len(finished) + len(limit) != len(failed):
+        raise SystemExit("baseline corpus stop reasons")
+    for name, rows, note, starts_sentence in (
+        ("PiCorpusFailFinished", finished, "stop_reason finished", True),
+        ("PiCorpusFailFinishedNoRun", no_run, "stop_reason finished and attempts 0 (chart.py never run)", False),
+        ("PiCorpusFailCallLimit", limit, "stop_reason calls (model-call limit)", False),
+    ):
+        macros.add(name, str(len(rows)), source + "; " + note)
+        if len(rows) >= len(words):
+            raise SystemExit(f"{name} {len(rows)} has no word form")
+        word = words[len(rows)].capitalize() if starts_sentence else words[len(rows)]
+        macros.add(name + "Word", word, source + "; " + note + ", word form")
 
 
 def _protocol_macros(macros: "_Macros", recorded: dict[str, list[dict]], loaded: dict[str, list[dict]]) -> None:
@@ -992,6 +1057,8 @@ def write_latex(recorded: dict[str, list[dict]], loaded: dict[str, list[dict]]) 
     _protocol_macros(macros, recorded, loaded)
     _lida_reengineered_macros(macros)
     _corpus_kind_macros(macros, recorded)
+    _model_call_macros(macros, loaded)
+    _pi_corpus_failure_macros(macros, pi_corpus)
 
     n_discordant, n_empty, proposed = _proposed_counts()
     macros.add("DiscordantItems", str(n_discordant), "discordant_items.csv, row count")

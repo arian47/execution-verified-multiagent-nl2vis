@@ -76,7 +76,8 @@
     "flagged_shell": {"type": "boolean"},
     "thinking_wire": {"type": ["string", "null"]},
     "stop_reason": {"type": ["string", "null"]},
-    "capture_redo": {"type": ["string", "null"]}
+    "capture_redo": {"type": ["string", "null"]},
+    "model_calls": {"type": ["integer", "null"]}
   },
   "$defs": {
     "usage": {
