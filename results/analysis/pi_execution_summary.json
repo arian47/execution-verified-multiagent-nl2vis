@@ -1,8 +1,8 @@
 {
   "source": "Pi events.jsonl under the given work folders; failed chart.py runs before the last.",
   "events_roots": [
-    "archive/runs/viseval150_work/pi/codestral-latest/work",
-    "archive/runs/corpus54_work/pi/codestral-latest/work"
+    "results/viseval150/pi/work",
+    "results/corpus54/pi/work"
   ],
   "batches": {
     "viseval150": {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pilot-diagnosis method on every paired legality failure. No API calls.
 
-Run with the VisEval venv. Writes archive/analysis/paired_diagnosis/.
+Run with the VisEval venv. Writes results/analysis/paired_diagnosis/.
 """
 
 from __future__ import annotations
@@ -23,9 +23,9 @@ from diagnose_pilot import latest_doc, one_system, strip_decor  # noqa: E402
 from pilot_common import viseval150_spec  # noqa: E402
 
 RECORDS = REPO / "results/viseval150"
-WORK = REPO / "archive/runs/viseval150_work"
+WORK = REPO / "results/viseval150"
 OUT = REPO / "results/analysis/paired_diagnosis"
-PI_ROOT = WORK / "pi/codestral-latest"
+PI_ROOT = WORK / "pi"
 
 
 def _mpl(library: str | None) -> bool:

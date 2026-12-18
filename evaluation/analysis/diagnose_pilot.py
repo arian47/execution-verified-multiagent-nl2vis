@@ -24,8 +24,8 @@ from viseval.evaluate import Evaluator  # noqa: E402
 
 RECORDS_FW = REPO / "results/viseval150/framework"
 RECORDS_PI = REPO / "results/viseval150/pi"
-FW = REPO / "archive/runs/viseval150_work/framework/codestral-latest"
-PI = REPO / "archive/runs/viseval150_work/pi/codestral-latest"
+FW = REPO / "results/viseval150/framework"
+PI = REPO / "results/viseval150/pi"
 OUT = REPO / "results/analysis/pilot_diagnosis"
 DROP_KW = {
     "autopct", "explode", "colors", "color", "palette", "edgecolor", "facecolor",

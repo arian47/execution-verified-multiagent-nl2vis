@@ -13,7 +13,6 @@
     "billed_cost",
     "item_id",
     "goal_index",
-    "git_head",
     "backend_diff_empty",
     "shippable",
     "vis_eval",

@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-PI_RUNS = REPO / "archive/legacy_pi/runs"  # optional; not shipped in the public tree
+PI_RUNS = REPO / "results/delivery/pi_runs"  # optional; not shipped in the public tree
 BATCH = REPO / "results/delivery"
 OUT = REPO / "evaluation/analysis/delivery_check.json"
 ITEMS = ("claude_cars", "claude_airports", "claude_us-10m", "mistral_cars")
@@ -124,6 +124,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     if not PI_RUNS.is_dir():
-        print("delivery self-check skipped: archived Pi runs are not in this tree")
+        print("delivery self-check skipped: the recorded Pi runs are not in this tree")
         raise SystemExit(0)
     main()

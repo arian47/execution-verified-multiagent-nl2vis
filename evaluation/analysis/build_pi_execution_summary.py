@@ -2,8 +2,8 @@
 """Build results/analysis/pi_execution_summary.json from Pi events folders.
 
 Source records for the paper numbers:
-  archive/runs/viseval150_work/pi/codestral-latest/work/*/events.jsonl
-  archive/runs/corpus54_work/pi/codestral-latest/work/*/events.jsonl
+  results/viseval150/pi/work/*/events.jsonl
+  results/corpus54/pi/work/*/events.jsonl
 
 CLI takes the events root (the folder that contains per-item work dirs with
 events.jsonl). Writes failed chart.py counts before the last execution per item.
@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -86,13 +87,13 @@ def main() -> None:
         "events_roots",
         nargs="*",
         type=Path,
-        help="One or more folders of per-item work dirs. Default: archived VisEval and corpus Pi work.",
+        help="One or more folders of per-item work dirs. Default: the VisEval and corpus Pi work folders the runners write.",
     )
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
     roots = args.events_roots or [
-        REPO / "archive/runs/viseval150_work/pi/codestral-latest/work",
-        REPO / "archive/runs/corpus54_work/pi/codestral-latest/work",
+        REPO / "results/viseval150/pi/work",
+        REPO / "results/corpus54/pi/work",
     ]
     labels = []
     batches: dict[str, dict[str, int]] = {}
@@ -109,7 +110,7 @@ def main() -> None:
         print(label, len(batches[label]), "items from", root)
     payload = {
         "source": "Pi events.jsonl under the given work folders; failed chart.py runs before the last.",
-        "events_roots": [str(p) for p in roots],
+        "events_roots": [os.path.relpath(p.resolve(), REPO) for p in roots],
         "batches": batches,
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

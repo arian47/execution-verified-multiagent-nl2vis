@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build paper/main.tex and a latexpand-flattened submission copy.
+"""Build paper/main.tex and a latexpand-flattened single-file copy.
 
 Writes:
   paper/build/main.pdf          normal latexmk build
@@ -38,7 +38,7 @@ def main() -> None:
     BUILD.mkdir(parents=True, exist_ok=True)
     # Normal build from paper/
     run(["latexmk", "-pdf", "-interaction=nonstopmode", "-outdir=build", "main.tex"], PAPER)
-    # Flatten for AAAI single-file submission
+    # Flatten to a single .tex file, as the AAAI kit requires
     flat = BUILD / "main_flat.tex"
     run(["latexpand", "--keep-comments", "-o", str(flat), "main.tex"], PAPER)
     # Copy sidecars the flat file still needs (bib, sty, figures)

@@ -16,7 +16,7 @@ from pilot_common import viseval150_spec, score_vis  # noqa: E402
 from viseval_framework import _code  # noqa: E402
 
 RECORDS = REPO / "results/viseval150"
-WORK = REPO / "archive/runs/viseval150_work"
+WORK = REPO / "results/viseval150"
 OUT = REPO / "results/analysis"
 LABELS = ("changed request", "wrong aggregation", "wrong field", "order ignored", "styling artifact", "other")
 
@@ -27,7 +27,7 @@ def _records(system: str) -> list[dict]:
 
 
 def _framework_code(item: str) -> str:
-    runs = WORK / "framework/codestral-latest/delivery/pipeline_runs"
+    runs = WORK / "framework/delivery/pipeline_runs"
     found = []
     for path in runs.glob(f"viseval150-{item}-*/*.json"):
         stamp = int(path.parent.name.rsplit("-", 1)[-1])
@@ -40,12 +40,12 @@ def _framework_code(item: str) -> str:
 
 
 def _pi_code(item: str) -> str:
-    path = WORK / "pi/codestral-latest/work" / item / "work" / "chart.py"
+    path = WORK / "pi/work" / item / "work" / "chart.py"
     return path.read_text(encoding="utf-8") if path.is_file() else ""
 
 
 def _cached(system: str, item: str) -> dict | None:
-    path = WORK / system / "codestral-latest/work" / item / "viseval" / item / "result.json"
+    path = WORK / system / "work" / item / "viseval" / item / "result.json"
     if not path.is_file():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
@@ -59,7 +59,7 @@ def _checks(payload: dict | None) -> list[str]:
 
 
 def _chart(system: str, item: str) -> str:
-    folder = WORK / system / "codestral-latest/work" / item / "viseval" / item
+    folder = WORK / system / "work" / item / "viseval" / item
     for name in ("0.svg", "0.png"):
         path = folder / name
         if path.is_file():
@@ -70,7 +70,7 @@ def _chart(system: str, item: str) -> str:
 def _delete_caches() -> int:
     removed = 0
     for system in ("framework", "pi"):
-        root = WORK / system / "codestral-latest/work"
+        root = WORK / system / "work"
         for path in root.rglob("result.json"):
             path.unlink()
             removed += 1
@@ -92,7 +92,7 @@ def main() -> None:
     for system in ("framework", "pi"):
         for item, record in records[system].items():
             spec = viseval150_spec(item)
-            logs = WORK / system / "codestral-latest/work" / item / "viseval"
+            logs = WORK / system / "work" / item / "viseval"
             fresh = score_vis(stored_code[(system, item)], spec, logs)
             stored = record.get("vis_eval") or {}
             if any(stored.get(key) != fresh.get(key) for key in ("validity", "legality", "layout")):

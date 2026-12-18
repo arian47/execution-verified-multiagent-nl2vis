@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write archive/evaluation_notes/docs/PARITY.md from the parity decisions and the paired records. No API calls."""
+"""Write docs/parity.generated.md from the parity decisions and the paired records. No API calls."""
 
 from __future__ import annotations
 
