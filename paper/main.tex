@@ -15,6 +15,11 @@
 \usepackage{graphicx} % DO NOT CHANGE THIS
 \urlstyle{rm} % DO NOT CHANGE THIS
 \def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\AtBeginDocument{%
+  \def\UrlBreaks{\do\/}%
+  \def\UrlBigBreaks{}%
+  \def\UrlNoBreaks{\do\:\do\-}%
+}
 \usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
 \usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
 \frenchspacing  % DO NOT CHANGE THIS
@@ -75,7 +80,7 @@ Large language models and agentic tool use are reshaping visualization authoring
 % workflows by enabling natural-language-driven chart authoring and data analysis~\cite{shen2023nli2vis,dibia2023lida}.
 Recent NL2Vis systems generate executable chart code as an intermediate representation, because code can be inspected, edited, and run again~\cite{dibia2023lida,ouyang2025nvagent}, while earlier toolkits such as NL4DV produce analytic specifications~\cite{narechania2021nl4dv}.
 However, generating code can fail at delivery time: LIDA reports a visualization error rate for code that fails to compile under a single attempt~\cite{dibia2023lida}.
-In our single-pass re-engineering of LIDA~\cite{yavari2026lidareeng}, with a different model and protocol, \LidaReVER{} of generated charts failed, most of them before the code ran.
+In our re-engineered LIDA~\cite{yavari2026lidareeng}, \LidaReVER{} of generated charts failed, most of them before the code ran.
 Iterative agents such as MatPlotAgent~\cite{yang2024matplotagent} and CoDA~\cite{chen2026coda} reduce such failures by repairing code with execution and visual feedback, but they use execution as an indicator for improvement rather than a condition for delivery. This means that even after the repair is complete, the returned code may still not work. 
 % Neither line treats execution-verified delivery as a first-class contract, and CoDA's collaborative multi-agent repair~\cite{chen2026coda} likewise leaves delivery unconditioned on the execution of an artifact.
 
@@ -90,7 +95,7 @@ This paper presents a multiagent NL2Vis framework built around an execution-veri
 
 %(Figure~\ref{fig:teaser}).
 The framework decomposes chart generation into stages with explicit contracts.
-An intent router decides the flow for each request; grounding profiles or probes the data so that later stages refer only to fields that exist; a planner and a stylist decide what to draw and how it should look; and an orchestrator distributes code generation across workers.
+An intent router decides the flow for each request; grounding summarizes the data so that later stages refer only to fields that exist; a planner and a stylist decide what to draw and how it should look; and an orchestrator distributes code generation across workers.
 Each worker runs inside a \emph{harness} that generates, checks, and repairs code through four ordered gates: the model's reply must be complete rather than cut off at the output-token limit (\emph{truncation}), contain a complete code payload that can be extracted (\emph{transport}), pass static checks as a chart program, such as syntax, artifact type, and existing data files (\emph{structure}), and run in a separate process and produce a chart (\emph{execution}); the first failing gate returns a typed failure code and repair feedback for the next attempt (detailed under Harness gates below).
 %Each worker runs inside a \emph{harness} that generates, checks, and repairs code. Every reply from the model passes four gates in a fixed order, and the first gate that fails returns a typed failure code together with repair feedback for the worker's next attempt:
 %\begin{itemize}
@@ -202,7 +207,7 @@ This paper makes three contributions:
 	\node[fwroute] (req) at (0.95,0) {\FwCard{Request}{text and data files}};
 	\node[fwdec] (edit) at (3.2,0) {\FwShort{Edit?}};
 	\node[fwroute] (router) at (5.45,0) {\FwCard{Intent router}{four intents}};
-	\node[fwroute] (ctx) at (7.7,0) {\FwCard{Context init.}{files, libraries}};
+	\node[fwroute] (ctx) at (7.7,0) {\FwCard{Context initialization}{files, libraries}};
 	\node[fwroute] (restore) at (3.2,-1.45) {\FwCard{Restore context}{goal, plan, style}};
 	\draw[fwflow] (req) -- (edit);
 	\draw[fwflow] (edit) -- node[fwedge, above=0.5mm] {no} (router);
@@ -212,7 +217,7 @@ This paper makes three contributions:
 	% Intent branches from a spine right of context initialization.
 	\draw[line width=0.65pt, draw=visInk] (ctx.east) -- (8.825,0) -- (8.825,-3.62);
 	\node[fwagent] (chat) at (9.95,0) {\FwCard{Chat agent}{chat: no code}};
-	\node[fwground] (lida) at (9.95,-1.45) {\FwCard{LIDA-style summary}{explore: no LLM}};
+	\node[fwground] (lida) at (9.95,-1.45) {\FwCard{LIDA-style summary}{explore: no\\language model}};
 	\node[fwground] (goal) at (12.2,-1.45) {\FwCard{Goal\\generator}{one goal}};
 	\node[fwground] (probe) at (9.95,-2.9) {\FwCard{Custom probing}{with goal: run once}};
 	\node[fwground] (meta) at (12.2,-2.9) {\FwCard{Metadata}{normalized record}};
@@ -295,8 +300,8 @@ NL4DV parses utterances into analytic specifications rendered as Vega-Lite~\cite
 Chat2VIS showed that prompting large language models (ChatGPT, Codex, and GPT-3) with a description of the data and the start of a plotting script yields Python visualization code end to end from natural language, including for underspecified or misspelled requests~\cite{maddigan2023chat2vis}; the code comes from a single generation, without a step that verifies or repairs it.
 LIDA also introduced the visualization error rate, the share of generated charts whose code fails to compile, and reports 3.5\% on 57 Vega datasets with five goals each, one attempt per chart, at temperature~0~\cite{dibia2023lida}.
 That figure describes LIDA's own configuration; because LIDA's design also includes evaluation and repair operators, it is neither a matched comparison nor a no-repair baseline.
-Our single-pass re-engineering of LIDA for current model providers~\cite{yavari2026lidareeng}, run with \LidaReModel{} on \LidaReDatasets{} Vega files and \LidaReGoals{} goals, measured a visualization error rate of \LidaReVER; \LidaReParserShare{} of those failures were parsing and scaffolding failures, leaving \LidaReExecVER{} at the execution level.
-It uses a different model and protocol from LIDA's report and from our evaluation, so it is context, not a matched baseline.
+Our re-engineered LIDA~\cite{yavari2026lidareeng}, run with \LidaReModel{} on \LidaReDatasets{} Vega files and \LidaReGoals{} goals, measured a visualization error rate of \LidaReVER; \LidaReParserShare{} of those failures were parsing and scaffolding failures, leaving \LidaReExecVER{} at the execution level.
+It is context, not a matched baseline.
 The metric nonetheless makes the central point explicit: generated chart code is useful only when it runs.
 Our framework turns that point into a delivery condition: no code is returned until it has executed and produced a chart artifact, and failed attempts are repaired rather than counted.
 
@@ -328,7 +333,7 @@ To ask what agentic structure adds, the reference point is a minimal coding agen
 \label{sec:framework}
 
 The framework turns a request and its data files into chart code that has run.
-Its first stages build compact contracts: the router decides which stages run, grounding describes the data and fixes the goal, and the planner and stylist decide what to draw and how it should look.
+Its first stages build compact contracts: the router decides which stages run, grounding summarizes the data and fixes the goal, and the planner and stylist decide what to draw and how it should look.
 Code generation is the reliability core, because it decides whether anything is delivered.
 The framework generates Python and JavaScript chart code on several model providers; this paper evaluates Python only.
 Figure~\ref{fig:framework} shows the stages and how a run moves between them.
@@ -351,14 +356,14 @@ A new run then passes a context-initialization stage that records the data files
 \toprule
 Intent & Stages after the router \\
 \midrule
-dataset-explore & context initialization $\rightarrow$ profile-based summary and one generated goal $\rightarrow$ metadata $\rightarrow$ planner $\rightarrow$ stylist $\rightarrow$ code generation \\
+dataset-explore & context initialization $\rightarrow$ LIDA-style summary and one generated goal $\rightarrow$ metadata $\rightarrow$ planner $\rightarrow$ stylist $\rightarrow$ code generation \\
 dataset-with-goal & context initialization $\rightarrow$ custom probing $\rightarrow$ metadata $\rightarrow$ planner $\rightarrow$ stylist $\rightarrow$ code generation \\
 visualization & context initialization $\rightarrow$ planner $\rightarrow$ stylist $\rightarrow$ code generation \\
 chat & context initialization $\rightarrow$ chat agent \\
 \bottomrule
 \end{tabular}
 \caption{Pipeline stages by intent.
-% Dataset-explore uses a profile-based summarizer with no language model and a goal generator that proposes one goal; dataset-with-goal uses custom probing and takes the request as the goal.
+% Dataset-explore uses a LIDA-style summarizer with no language model and a goal generator that proposes one goal; dataset-with-goal uses custom probing and takes the request as the goal.
 }
 \label{tab:flows}
 \end{table}
@@ -366,8 +371,8 @@ chat & context initialization $\rightarrow$ chat agent \\
 \subsection{Dataset grounding and planning}
 \label{sec:grounding}
 
-Grounding describes the data before any chart code is written, so that later stages refer to fields and values that exist.
-On \emph{dataset-explore}, a LIDA-style summarizer profiles the first data file (field names, types, statistics, and samples) without a language model, and a goal generator proposes one goal: a question, a visualization, and a rationale.
+Grounding summarizes the data before any chart code is written, so that later stages refer to fields and values that exist.
+On \emph{dataset-explore}, a LIDA-style summarizer builds a summary of the first data file (field names, types, statistics, and samples) without a language model, and a goal generator proposes one goal: a question, a visualization, and a rationale.
 On \emph{dataset-with-goal}, the request is the goal, and custom probing has a worker write a metadata-extraction script for the file; the script is parsed and run once, and it is not repaired if it fails.
 Custom probing can also be enabled for \emph{dataset-explore}, and both paths end in the same metadata record.
 
@@ -446,14 +451,14 @@ Delivery & The framework's execution check, with a chart artifact required \\
 \label{sec:tasks}
 
 The paired comparison uses \ModelAlias, version \ModelVersion~\cite{mistral2025codestral}, through the same provider for both systems.
-\emph{Corpus task.}
+\subsubsection{Corpus Task.}
 Each of \CorpusSize{} Vega data files (\CorpusTabularFiles{} tabular files and \CorpusNonTabularFiles{} TopoJSON, GeoJSON, graph, or grid files) is given with an empty request, which the framework routes to dataset-explore; Pi gets the same file and no goal text.
 This is the information the framework's corpus batches had.
-\emph{VisEval task.}
+\subsubsection{VisEval Task.}
 We use \VisSubsetSize{} single-table instances and the first paraphrase of each query~\cite{chen2024viseval}, stratified by chart type (at least \VisSubsetMinPerChart{} for each of \VisSubsetChartTypes{} types) and proportional by hardness (seed \VisSubsetSeed).
-Single-table instances match the framework's grounding, which reads the first data file.
+Single-table instances match the framework's grounding, which summarizes the first data file.
 Both systems get the query plus the instruction to use matplotlib, because VisEval parses Matplotlib output and passes the library to the system; the framework runs the dataset-with-goal flow.
-\emph{Corpus batches.}
+\subsubsection{Corpus Batches.}
 Three framework batches on the corpus are reported as run.
 The one-goal \ModelAlias{} and \texttt{claude-sonnet-5} batches are dataset-explore with an empty request.
 In the five-goal \texttt{claude-sonnet-5} batch, an evaluation script generated the goals with the framework's goal generator and sent each as the request, so \CorpusFrameworkClaudeFiveWithGoal{} runs went to dataset-with-goal with custom probing and \CorpusFrameworkClaudeFiveExplore{} to dataset-explore.
@@ -504,11 +509,11 @@ Batch & Raw & Wilson & No API error \\
 Framework, Codestral, one goal & \CorpusNSRCodestral{} & \CorpusNSRCodestralCI{} & \CorpusNSRCodestralNoAPI{} \\
 Framework, Claude, one goal & \CorpusNSRClaudeOne{} & \CorpusNSRClaudeOneCI{} & \CorpusNSRClaudeOneNoAPI{} \\
 Framework, Claude, five goals & \CorpusNSRClaudeFive{} & \CorpusNSRClaudeFiveCI{} & \CorpusNSRClaudeFiveNoAPI{} \\
-Baseline, Codestral, one goal\textsuperscript{a} & \CorpusNSRPiCodestral{} & \CorpusNSRPiCodestralCI{} & \CorpusNSRPiCodestralNoAPI{} \\
+Baseline, Codestral, one goal & \CorpusNSRPiCodestral{} & \CorpusNSRPiCodestralCI{} & \CorpusNSRPiCodestralNoAPI{} \\
 \bottomrule
 \end{tabular}
 }
-\captionof{table}{Non-shippable rate on the corpus; not a VisEval rate. Wilson 95\% intervals in percent. The like-for-like comparison is the two Codestral rows; the Claude rows are the framework on a second model. The corpus comparison is unpaired. \textsuperscript{a}\,Without the one JavaScript item (us-employment.csv, shipped): \CorpusNSRCodestralNoJS{} and \CorpusNSRPiCodestralNoJS{}.}
+\captionof{table}{Non-shippable rate on the corpus; not a VisEval rate. Wilson 95\% intervals in percent. The like-for-like comparison is the two Codestral rows; the Claude rows are the framework on a second model. The corpus comparison is unpaired. Without the one JavaScript item (us-employment.csv, which shipped), the rates are \CorpusNSRCodestralNoJS{} for the framework with Codestral and \CorpusNSRPiCodestralNoJS{} for the baseline.}
 \label{tab:corpus}
 \end{center}
  \end{table}
@@ -533,18 +538,18 @@ Validity & \VisValidity{} & \VisValidityCI{} & \VisPiValidity{} & \VisPiValidity
 Legality & \VisLegality{} & \VisLegalityCI{} & \VisPiLegality{} & \VisPiLegalityCI{} \\
 Layout & \VisLayout{} & \VisLayoutCI{} & \VisPiLayout{} & \VisPiLayoutCI{} \\
 \midrule
-\multicolumn{5}{@{}l}{\textit{No non-matplotlib (\NonMatplotlibFramework{}{} framework, \NonMatplotlibPi{}{} Pi)}} \\
+\multicolumn{5}{@{}l}{\textit{Excluding non-Matplotlib output (\NonMatplotlibFramework{}{} framework, \NonMatplotlibPi{}{} Pi)}} \\
 Validity & \VisNoMplValidity{} & \VisNoMplValidityCI{} & \VisPiNoMplValidity{} & \VisPiNoMplValidityCI{} \\
 Legality & \VisNoMplLegality{} & \VisNoMplLegalityCI{} & \VisPiNoMplLegality{} & \VisPiNoMplLegalityCI{} \\
 Layout & \VisNoMplLayout{} & \VisNoMplLayoutCI{} & \VisPiNoMplLayout{} & \VisPiNoMplLayoutCI{} \\
 \midrule
-\multicolumn{5}{@{}l}{\textit{Class d counted legal; layout not rerun}} \\
+\multicolumn{5}{@{}>{\raggedright\arraybackslash}p{68mm}@{}}{\textit{Decoration failures (class d) counted as legal; layout not rescored}} \\
 Legality & \VisClassDLegality{} & \VisClassDLegalityCI{} & \VisPiClassDLegality{} & \VisPiClassDLegalityCI{} \\
 Layout & \VisClassDLayout{} & \VisClassDLayoutCI{} & \VisPiClassDLayout{} & \VisPiClassDLayoutCI{} \\
 \bottomrule
 \end{tabular}
 }
-\captionof{table}{VisEval validity, legality, and layout. Wilson columns are 95\% intervals, in percent. The middle block drops non-matplotlib output. The last block counts decoration failures as legal and does not rerun layout.}
+\captionof{table}{VisEval validity, legality, and layout. Wilson columns are 95\% intervals, in percent. The middle block drops non-Matplotlib output. The last block counts decoration failures as legal and does not rerun layout.}
 \label{tab:viseval}
 \end{center}
  \end{table}
@@ -565,7 +570,7 @@ On VisEval, the framework made \ModelCallsMeanFrameworkVisEval{} model calls per
 \setlength{\tabcolsep}{1mm}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-Batch & Exec. & First pass & Uncached & Wall (s) \\
+Batch & Executions & First pass & Uncached & Wall time (s) \\
 \midrule
 Framework & \ExecMeanFramework{} & \FirstPassFramework{} & \UncachedCostFramework{} & \WallMeanFramework{} \\
 Pi VisEval & \ExecMeanPiVisEval{} & \FirstPassPiVisEval{} & \UncachedCostPiVisEval{} & \WallMeanPiVisEval{} \\
@@ -594,7 +599,7 @@ First pass (stored field) & \CorpusFrameworkCodestralFirstPass & \CorpusFramewor
 Recovered after round 1 & \CorpusFrameworkCodestralRecovered{} of \CorpusFrameworkCodestralLater & \CorpusFrameworkClaudeOneRecovered{} of \CorpusFrameworkClaudeOneLater & \CorpusFrameworkClaudeFiveRecovered{} of \CorpusFrameworkClaudeFiveLater \\
 Scaffold reached & \CorpusFrameworkCodestralScaffold & \CorpusFrameworkClaudeOneScaffold & \CorpusFrameworkClaudeFiveScaffold \\
 Scaffold shipped & \CorpusFrameworkCodestralScaffoldShipped & \CorpusFrameworkClaudeOneScaffoldShipped & \CorpusFrameworkClaudeFiveScaffoldShipped \\
-Attempts, mean (max) & \CorpusFrameworkCodestralAttemptsMean{} (\CorpusFrameworkCodestralAttemptsMax) & \CorpusFrameworkClaudeOneAttemptsMean{} (\CorpusFrameworkClaudeOneAttemptsMax) & \CorpusFrameworkClaudeFiveAttemptsMean{} (\CorpusFrameworkClaudeFiveAttemptsMax) \\
+Attempts, mean (maximum) & \CorpusFrameworkCodestralAttemptsMean{} (\CorpusFrameworkCodestralAttemptsMax) & \CorpusFrameworkClaudeOneAttemptsMean{} (\CorpusFrameworkClaudeOneAttemptsMax) & \CorpusFrameworkClaudeFiveAttemptsMean{} (\CorpusFrameworkClaudeFiveAttemptsMax) \\
 \bottomrule
 \end{tabular}
 \caption{Repair in the framework corpus batches.
@@ -668,37 +673,37 @@ The remaining errors are semantic for both systems: the chart runs, but it does 
 \section{Discussion}
 \label{sec:discussion}
 
-General coding agents and their harnesses typically verify by execution or tests, while chart pipelines also fail earlier, when complete code has to be extracted from the reply: that step, which the framework's transport and truncation gates check, accounts for \LidaReParserShare{} of the failures in our single-pass re-engineering of LIDA~\cite{yavari2026lidareeng}, under a different model and protocol.
+General coding agents and their harnesses typically verify by execution or tests, while chart pipelines also fail earlier, when complete code has to be extracted from the reply: that step, which the framework's transport and truncation gates check, accounts for \LidaReParserShare{} of the failures in our re-engineered LIDA~\cite{yavari2026lidareeng}.
 The framework's advantages in corpus delivery, first-pass delivery, executions, and outer-loop recovery (RQ1 and RQ2) are the ones its chart-specific structure targets.
 Isolated workers forgo provider prefix-cache reuse and raise wall time (\WallMeanFramework{} against \WallMeanPiVisEval{} seconds per VisEval item) in exchange for first-pass reliability; cache-aware orchestration is future work.
 Yet about two in five executed charts are illegal for both systems, so running is not the same as answering.
 Five adaptations follow for harnesses that produce charts.
 
-\emph{Capture the artifact.}
+\subsubsection{Chart Artifact as Delivery Condition.}
 A chart exists only when the run produces one, not when the script exits cleanly; the framework's execution gate requires the artifact before delivery, while Pi's loop has no such check, and \DiagPiInvalid{} baseline charts did not run when scored.
-\emph{Ground the data before writing code.}
-The framework describes the fields and values before any code exists, which is consistent with the baseline more often drawing the wrong data (\DiagPiDataSum{} charts against \DiagFrameworkDataSum).
-\emph{Control the library.}
+\subsubsection{Grounding before Code Generation.}
+The framework summarizes the fields and values before any code exists, which is consistent with the baseline more often drawing the wrong data (\DiagPiDataSum{} charts against \DiagFrameworkDataSum).
+\subsubsection{Requested Library as a Checked Constraint.}
 Even when asked for Matplotlib, the framework emitted \PlotlyFramework{} Plotly charts, all of its validity failures.
 A harness for chart code should treat the requested library as a constraint it checks, not as a hint.
-\emph{Evaluate with decoration in mind.}
+\subsubsection{Decoration Effects on Scoring.}
 Titles, value labels, and styling can make a correct chart unreadable to an automatic scorer: \DiagFrameworkD{} framework charts and \DiagPiD{} baseline charts become legal once decoration is removed.
-\emph{Check chart type, data, and order.}
+\subsubsection{Semantic Failures after Execution.}
 These are the failures that remain once a chart runs: wrong data, wrong chart type (\DiagFrameworkChartTypeSum{} framework and \DiagPiChartTypeSum{} baseline charts), and ignored sort order (\DiagFrameworkOrderSum{} and \DiagPiOrderSum).
 No gate in either system looks at them, because none looks at the rendered chart.
 
 \section{Threats to Validity}
 \label{sec:threats}
 
-\emph{Construct validity.}
+\subsubsection{Construct Validity.}
 Legality is VisEval's automatic check of chart type, data, and order, not a human judgment; the measurement check shows that decoration can change it, and the readability judge was off.
 The non-shippable rate measures delivery, not whether the chart answers the request.
-\emph{Internal validity.}
+\subsubsection{Internal Validity.}
 The corpus comparison is not paired: the framework corpus batches and the baseline were not collected in one session, so it is not tested.
 Pi's caps and the parity choices, such as blocking image input, shape the baseline's results; the caps bound the baseline only, and none states the task.
 The comparison is system-level: it does not isolate each repair level or each stage.
 Each system ran once per item, and temperature was not sent, so both systems used the provider's default sampling.
-\emph{External validity.}
+\subsubsection{External Validity.}
 The paired comparison uses one model, \ModelAlias{} (\ModelVersion); the Claude rows show the framework on a second model but have no baseline counterpart.
 The evaluation covers Python only, although the framework also generates JavaScript, and the VisEval subset has \VisSubsetSize{} single-table instances with one paraphrase each, which leaves multi-table queries untested.
 The study makes no claim about users.

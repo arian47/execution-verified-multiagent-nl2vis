@@ -103,7 +103,7 @@ Writes `paper/build/main.pdf` and a flattened `paper/build/main_flat.pdf`. See `
 cp .env.example .env   # set MISTRAL_API_KEY
 ```
 
-Settings for the released paired Codestral batches: model `codestral-latest`, version `codestral-2508`; Pi limits 24 `chart.py` executions / 180 s wall / 30 model calls / 16384 output tokens; temperature not sent. The framework runs unchanged; evaluation routing selects Mistral/Codestral in memory without editing `backend/config.yaml`.
+Settings for the released paired Codestral batches: model `codestral-latest`, version `codestral-2508`; Pi limits 24 `chart.py` executions / 180 s wall / 30 model calls / 16,384 output tokens; temperature not sent. The framework runs unchanged; evaluation routing selects Mistral/Codestral in memory without editing `backend/config.yaml`.
 
 Exact commands (tested on macOS):
 
@@ -132,7 +132,7 @@ The three framework batches on the corpus were run before the paired comparison 
 - Runs: one run per item per system for the paired VisEval and corpus Pi batches
 - VisEval subset: 150 single-table items, seed `20261017` (`evaluation/tools/select_subset.py`)
 - Model: `codestral-latest`, version `codestral-2508`; temperature not sent
-- Pi limits: 24 executions, 180 s, 30 calls, 16384 output tokens
+- Pi limits: 24 executions, 180 s, 30 calls, 16,384 output tokens
 - Software: `requirements.txt`, `requirements-experiments.txt`, `requirements-viseval.txt`, Pi 1.3.0, VisEval commit `55162fac5765d8873180d962cce7e20e75b2c092`
 - Hardware: Tested on macOS 27.2.1 (Apple M5, 10 cores, 16 GB RAM); no GPU required. Offline reproduction also runs in CI on Ubuntu. Re-running experiments on Linux has not been tested.
 - Statistics: Wilson 95% intervals; exact two-sided McNemar test

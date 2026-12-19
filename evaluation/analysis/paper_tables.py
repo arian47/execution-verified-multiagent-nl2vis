@@ -183,7 +183,7 @@ def table2(recorded: dict[str, list[dict]], pi_corpus: list[dict]) -> str:
         "# Table 2",
         "",
         "NSR is non-shippable over the batch. LIDA VER and VisEval rates are not in this table.",
-        "LIDA's published 3.5% is historical context only. Re-engineered LIDA is omitted: no run records.",
+        "LIDA's published 3.5% is historical context only. Our re-engineered LIDA is omitted: no run records.",
         "The five-goal recorded batch was dataset-with-goal with custom probing. One of its three",
         "non-shippable runs is the budgets.json goal 4 overload.",
         "",
@@ -491,6 +491,11 @@ def _ci(k: int, n: int) -> str:
     return f"{100 * low:.1f}--{100 * high:.1f}"
 
 
+def _int(value: int) -> str:
+    # {,} keeps the separator a plain comma in both text and math mode.
+    return f"{int(value):,}".replace(",", "{,}")
+
+
 def _money(value: float, digits: int = 2) -> str:
     return f"{value:.{digits}f}"
 
@@ -580,7 +585,7 @@ def _proposed_counts() -> tuple[int, int, dict[str, int]]:
 FIVE_GOAL_JSONL = REPO / "results/corpus54/framework/claude_5goals_goals.jsonl"
 
 
-# Re-engineered LIDA (the parity decisions doc): counts as stated in report/report.pdf of the
+# Our re-engineered LIDA (the parity decisions doc): counts as stated in report/report.pdf of the
 # repository https://github.com/arian47/lida (pages 1-2: 23 Vega CSVs, 5 goals each,
 # 26 of 115 failed, 21 of them parser-level). No per-goal records exist, so only these counts are
 # kept and every share is computed from them. The report names MiniMax 2.7 at temperature 0; its
@@ -739,12 +744,12 @@ def _protocol_macros(macros: "_Macros", recorded: dict[str, list[dict]], loaded:
             raise SystemExit(f"{const} not found")
         macros.add(name, found.group(1), f"evaluation/baseline_pi/run_item.py, {const} ({source})")
     pi_cfg = yaml.safe_load((REPO / "evaluation/config/baseline_pi.yaml").read_text(encoding="utf-8"))
-    macros.add("PiMaxTokens", str(pi_cfg["max_tokens"]), "evaluation/config/baseline_pi.yaml, max_tokens")
+    macros.add("PiMaxTokens", _int(pi_cfg["max_tokens"]), "evaluation/config/baseline_pi.yaml, max_tokens")
     macros.add("PiProviderRetries", str(pi_cfg["provider_retries"]), "evaluation/config/baseline_pi.yaml, provider_retries")
     config = yaml.safe_load((REPO / "backend/config.yaml").read_text(encoding="utf-8"))
     macros.add(
         "FrameworkCodegenMaxTokens",
-        str(config["pipeline"]["codegen"]["max_output_tokens"]),
+        _int(config["pipeline"]["codegen"]["max_output_tokens"]),
         "backend/config.yaml, pipeline.codegen.max_output_tokens",
     )
     pi_cfg = yaml.safe_load((REPO / "evaluation/config/baseline_pi.yaml").read_text())
@@ -833,7 +838,7 @@ def write_latex(recorded: dict[str, list[dict]], loaded: dict[str, list[dict]]) 
     if shipped["shippable"] is not True:
         raise SystemExit("us-employment.csv did not ship")
     macros.add("JsItemShipped", "yes", "corpus54/pi record us-employment.csv, shippable")
-    corpus_rows.append((r"Baseline, Codestral, one goal\textsuperscript{a}", "CorpusNSRPiCodestral"))
+    corpus_rows.append(("Baseline, Codestral, one goal", "CorpusNSRPiCodestral"))
 
     def vis_block(stem: str, records: list[dict], subset: str, source: str) -> None:
         counts = _vis_counts(records)[subset]
@@ -969,10 +974,10 @@ def write_latex(recorded: dict[str, list[dict]], loaded: dict[str, list[dict]]) 
         macros.add(f"BilledCostPerItem{stem}", _money(statistics.fmean(billed), 3), "mean per item of billed_cost")
         macros.add(f"UncachedCost{stem}", _money(sum(uncached)), "chart tokens, cache_read priced at the input rate")
         macros.add(f"UncachedCostPerItem{stem}", _money(statistics.fmean(uncached), 3), "mean per item of the uncached-equivalent chart cost")
-        macros.add(f"CacheRead{stem}", str(cache), "records, tokens.chart.cache_read plus tokens.run_summary.cache_read")
+        macros.add(f"CacheRead{stem}", _int(cache), "records, tokens.chart.cache_read plus tokens.run_summary.cache_read")
 
     macros.add("PaceWaitSeconds", f"{paired['pace_wait_seconds']:.1f}", "results/analysis/paired_runs.json, pace_wait_seconds")
-    macros.add("PaceRequests", str(paired["pace_requests"]), "results/analysis/paired_runs.json, pace_requests")
+    macros.add("PaceRequests", _int(paired["pace_requests"]), "results/analysis/paired_runs.json, pace_requests")
     infra = sum(1 for rows in loaded.values() for row in rows if _infra(row))
     macros.add("InfraFailures", str(infra), "paired records, provider or transport failure")
     listed_all = sum(_chart_cost(row, False) for rows in loaded.values() for row in rows)
@@ -1115,7 +1120,7 @@ def _corpus_table(rows: list[tuple[str, str]]) -> str:
         "The like-for-like comparison is the two Codestral rows. "
         "The Claude rows are the framework on a second model, not a comparison with the baseline. "
         "The corpus comparison is unpaired.}",
-        "\\textsuperscript{a}\\,The one JavaScript chart the baseline cannot emit is us-employment.csv, which shipped. "
+        "The one JavaScript chart the baseline cannot emit is us-employment.csv, which shipped. "
         f"Dropping it leaves {_use('CorpusNSRCodestralNoJS')} "
         f"(Wilson {_use('CorpusNSRCodestralNoJSCI')}) and {_use('CorpusNSRPiCodestralNoJS')} "
         f"(Wilson {_use('CorpusNSRPiCodestralNoJSCI')}). "
@@ -1150,8 +1155,8 @@ def _corpus_table_aaai(rows: list[tuple[str, str]]) -> str:
         "}",
         "\\captionof{table}{Non-shippable rate on the corpus; not a VisEval rate. Wilson 95\\% intervals in percent. "
         "The like-for-like comparison is the two Codestral rows; the Claude rows are the framework on a second model. The corpus comparison is unpaired. "
-        f"\\textsuperscript{{a}}\\,Without the one JavaScript item (us-employment.csv, shipped): {_use('CorpusNSRCodestralNoJS')} "
-        f"and {_use('CorpusNSRPiCodestralNoJS')}.}}",
+        f"Without the one JavaScript item (us-employment.csv, which shipped), the rates are {_use('CorpusNSRCodestralNoJS')} "
+        f"for the framework with Codestral and {_use('CorpusNSRPiCodestralNoJS')} for the baseline.}}",
         "\\label{tab:corpus}",
         "\\end{center}",
         "",
@@ -1173,7 +1178,7 @@ def _repair_table_aaai() -> str:
         "\\setlength{\\tabcolsep}{1mm}",
         "\\begin{tabular}{@{}lrrrr@{}}",
         "\\toprule",
-        "Batch & Exec. & First pass & Uncached & Wall (s) \\\\",
+        "Batch & Executions & First pass & Uncached & Wall time (s) \\\\",
         "\\midrule",
         row("Framework", "Framework"),
         row("Pi VisEval", "PiVisEval"),
@@ -1211,19 +1216,19 @@ def _viseval_table() -> str:
         "Legality " + _vis_cells("VisLegality", "VisPiLegality"),
         "Layout " + _vis_cells("VisLayout", "VisPiLayout"),
         "\\midrule",
-        f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{No non-matplotlib ({_use('NonMatplotlibFramework')}{{}} framework, {_use('NonMatplotlibPi')}{{}} Pi)}}}} \\\\",
+        f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{Excluding non-Matplotlib output ({_use('NonMatplotlibFramework')}{{}} framework, {_use('NonMatplotlibPi')}{{}} Pi)}}}} \\\\",
         "Validity " + _vis_cells("VisNoMplValidity", "VisPiNoMplValidity"),
         "Legality " + _vis_cells("VisNoMplLegality", "VisPiNoMplLegality"),
         "Layout " + _vis_cells("VisNoMplLayout", "VisPiNoMplLayout"),
         "\\midrule",
-        "\\multicolumn{5}{@{}l}{\\textit{Class d counted legal; layout not rerun}} \\\\",
+        "\\multicolumn{5}{@{}>{\\raggedright\\arraybackslash}p{68mm}@{}}{\\textit{Decoration failures (class d) counted as legal; layout not rescored}} \\\\",
         "Legality " + _vis_cells("VisClassDLegality", "VisPiClassDLegality"),
         "Layout " + _vis_cells("VisClassDLayout", "VisPiClassDLayout"),
         "\\bottomrule",
         "\\end{tabular}",
         "}",
         "\\captionof{table}{VisEval validity, legality, and layout. Wilson columns are 95\\% intervals, in percent. "
-        "The middle block drops non-matplotlib output. "
+        "The middle block drops non-Matplotlib output. "
         "The last block counts decoration failures as legal and does not rerun layout.}",
         "\\label{tab:viseval}",
         "\\end{center}",
@@ -1256,7 +1261,7 @@ def _repair_table() -> str:
         "\\setlength{\\tabcolsep}{1mm}",
         "\\begin{tabular}{@{}lrrrrrr@{}}",
         "\\toprule",
-        "Batch & Exec. & First pass & Repairs & List & Uncached & Wall (s) \\\\",
+        "Batch & Executions & First pass & Repairs & List & Uncached & Wall time (s) \\\\",
         "\\midrule",
         row("Framework", "Framework", _use("RegenMeanFramework")),
         row("Pi VisEval", "PiVisEval", _use("FailedExecMeanPiVisEval")),
